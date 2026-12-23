@@ -2,7 +2,7 @@
 
 Twelve installable agent skills for shipping software in reviewable steps. Trace an unfamiliar code path, reproduce a bug, plan a feature, or review a patch before it lands.
 
-[Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow)
+[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow)
 
 ## Install with npx skills
 
