@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adversarial Review"
+  short_description: "Review a change against its requirements"
+  default_prompt: "Use $adversarial-review to check the current branch for data loss on retry."

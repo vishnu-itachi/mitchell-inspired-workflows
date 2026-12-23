@@ -1,0 +1,4 @@
+interface:
+  display_name: "Benchmark Change"
+  short_description: "Verify a performance claim with evidence"
+  default_prompt: "Use $benchmark-change to check whether the parser change improves throughput."

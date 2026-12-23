@@ -1,0 +1,4 @@
+interface:
+  display_name: "Incremental Commits"
+  short_description: "Organize a patch into reviewable commits"
+  default_prompt: "Use $incremental-commits to plan a commit series for the current diff."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reproduce Bug"
+  short_description: "Reproduce a reported defect independently"
+  default_prompt: "Use $reproduce-bug to investigate duplicate rows after a retry."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Factory Handoff"
+  short_description: "Prepare a resumable engineering handoff"
+  default_prompt: "Use $factory-handoff to hand off the unfinished export feature to another session."

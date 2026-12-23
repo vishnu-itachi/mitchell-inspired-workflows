@@ -1,0 +1,4 @@
+interface:
+  display_name: "Librarian"
+  short_description: "Research a dependency at its pinned version"
+  default_prompt: "Use $librarian to check how the pinned HTTP client handles redirects."

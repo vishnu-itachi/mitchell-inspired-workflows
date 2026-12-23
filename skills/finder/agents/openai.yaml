@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finder"
+  short_description: "Trace behavior through a codebase"
+  default_prompt: "Use $finder to trace where an export request becomes a download."

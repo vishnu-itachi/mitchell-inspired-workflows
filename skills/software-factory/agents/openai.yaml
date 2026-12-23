@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Factory"
+  short_description: "Plan and deliver reviewable changes"
+  default_prompt: "Use $software-factory to add CSV export with a review checkpoint before committing."

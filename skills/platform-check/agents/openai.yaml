@@ -1,0 +1,4 @@
+interface:
+  display_name: "Platform Check"
+  short_description: "Check behavior across supported platforms"
+  default_prompt: "Use $platform-check to verify the config path change across supported platforms."

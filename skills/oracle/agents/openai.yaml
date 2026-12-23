@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oracle"
+  short_description: "Advise on an engineering decision"
+  default_prompt: "Use $oracle to decide whether retries belong in the SDK or service."

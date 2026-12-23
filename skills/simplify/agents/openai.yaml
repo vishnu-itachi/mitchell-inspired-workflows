@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simplify"
+  short_description: "Simplify a diff while preserving behavior"
+  default_prompt: "Use $simplify to remove unnecessary complexity from the current patch."
