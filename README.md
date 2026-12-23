@@ -24,10 +24,10 @@ For a minimal setup, install just the main skill for Codex. Every skill works in
 npx skills add vishnu-itachi/software-factory --skill software-factory -a codex -y
 ```
 
-To install the entire collection for all four harnesses in the current project, run the following command. Keep the quotes around the wildcard so the shell passes it through.
+To install the entire collection for all five harnesses in the current project, run the following command. Keep the quotes around the wildcard so the shell passes it through.
 
 ```sh
-npx skills add vishnu-itachi/software-factory --skill '*' -a codex claude-code amp opencode -y
+npx skills add vishnu-itachi/software-factory --skill '*' -a codex claude-code amp opencode github-copilot -y
 ```
 
 For a personal installation across projects, add `-g` to your chosen install command. Check installed skills with `npx skills list` or `npx skills list -g`. Start a fresh agent session in the project after installing.
@@ -36,6 +36,7 @@ For a personal installation across projects, add `-g` to your chosen install com
 
 | Harness | Project install | First request |
 | --- | --- | --- |
+| [GitHub Copilot](#github-copilot) | `npx skills add vishnu-itachi/software-factory -a github-copilot` | `Use the software-factory skill to plan CSV export. Stop before editing.` |
 | [Codex](https://developers.openai.com/codex/skills/) | `npx skills add vishnu-itachi/software-factory -a codex` | `$software-factory Plan CSV export. Stop before editing.` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `npx skills add vishnu-itachi/software-factory -a claude-code` | `/software-factory Plan CSV export. Stop before editing.` |
 | [Amp](https://ampcode.com/news/user-invokable-skills) | `npx skills add vishnu-itachi/software-factory -a amp` | Open the command palette, run `skill: invoke`, select `software-factory` and send your request. |
@@ -43,9 +44,28 @@ For a personal installation across projects, add `-g` to your chosen install com
 
 If a built-in command or plugin has the same name, ask the agent to read the installed skill by path. For example, use `.agents/skills/simplify/SKILL.md` or `.claude/skills/simplify/SKILL.md`. Installing skills adds instructions. Your harness controls available models, delegation, worktrees and permissions.
 
+### GitHub Copilot
+
+From the root of your target repository, install all 12 skills for Copilot CLI and VS Code.
+
+```sh
+npx skills add vishnu-itachi/software-factory --skill '*' -a github-copilot -y
+```
+
+The installer writes to `.agents/skills/`. If you already installed the collection there for another harness, Copilot can use the same files.
+
+**[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)** — Start a new session in the project or enter `/skills reload` in your current session. Run `/skills get software-factory` to confirm discovery. Then try this request.
+
+```text
+Use the software-factory skill to plan CSV export for filtered orders.
+Include empty results and quoted fields. Stop before editing.
+```
+
+**[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)** — Open the project folder in VS Code. In Copilot Chat, type `/software-factory`, select the skill and add your task. For a focused review, try `/adversarial-review Check this diff for regressions. Report findings only.`
+
 ### Manual installation
 
-From your project root, copy a skill directory into the discovery path for your harness. This example installs the main skill for Codex, Amp or OpenCode. For Claude Code set `dest=.claude/skills` instead. Skip the copy if the destination already exists.
+From your project root, copy a skill directory into the discovery path for your harness. This example installs the main skill for Codex, GitHub Copilot, Amp or OpenCode. For Claude Code set `dest=.claude/skills` instead. Skip the copy if the destination already exists.
 
 ```sh
 git clone https://github.com/vishnu-itachi/software-factory.git ../software-factory-skills
