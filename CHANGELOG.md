@@ -1,12 +1,12 @@
 # Changelog
 
-## [0.5.0](https://github.com/vishnu-itachi/software-factory/compare/v0.4.0...v0.5.0) — 2026-12-24
+## [0.5.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.4.0...v0.5.0) — 2026-12-24
 
 ### Added
 
 - Portable project routing for task acceptance, commit requests, handoffs, change reviews, local code tracing and pinned dependency research. The approval rule applies in the project instructions, including when the agent skips the skill.
 - Configuration guidance for Codex, Claude Code, GitHub Copilot, Amp and OpenCode. Codex CLI users can additionally restore descriptions in the initial skill list.
-- A [discovery comparison](https://github.com/vishnu-itachi/software-factory/blob/v0.5.0/evals/DISCOVERY-RESULTS.md) using identical unnamed requests with Codex defaults, restored descriptions or project routing.
+- A [discovery comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.5.0/evals/DISCOVERY-RESULTS.md) using identical unnamed requests with Codex defaults, restored descriptions or project routing.
 
 ### Measured results
 
@@ -14,13 +14,13 @@ Across eight unnamed specialist requests per condition, targeted reads of the in
 
 ### Upgrading
 
-The 12 portable skill files are unchanged. Merge the [routing guidance](https://github.com/vishnu-itachi/software-factory/blob/v0.5.0/AGENTS.md) into your target project's instructions. The skills installer and project guidance are separate setup steps.
+The 12 portable skill files are unchanged. Merge the [routing guidance](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.5.0/AGENTS.md) into your target project's instructions. The skills installer and project guidance are separate setup steps.
 
-[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.4.0...v0.5.0)
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.4.0...v0.5.0)
 
-## [0.4.0](https://github.com/vishnu-itachi/software-factory/compare/v0.3.0...v0.4.0) — 2026-12-24
+## [0.4.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.3.0...v0.4.0) — 2026-12-24
 
-Software Factory now tests all 12 skills under three conditions. The [release report](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/RESULTS.md) separates task correctness from evidence that an agent consulted a skill.
+Software Factory now tests all 12 skills under three conditions. The [release report](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.4.0/evals/RESULTS.md) separates task correctness from evidence that an agent consulted a skill.
 
 ### Live results
 
@@ -28,7 +28,7 @@ All 52 assignments completed, including 30 resumed after a usage limit. The base
 
 ### Added
 
-- A [grading protocol](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/PROTOCOL.md) for 52 live sessions. It repeats task acceptance and authorized commits three times per condition, and includes two requests where no specialist is needed.
+- A [grading protocol](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.4.0/evals/PROTOCOL.md) for 52 live sessions. It repeats task acceptance and authorized commits three times per condition, and includes two requests where no specialist is needed.
 - Scenarios for preserving unrelated staged work, reproducing pagination loss, evaluating unequal benchmark outputs, reviewing validation, checking platform coverage, and triaging a fictional advisory.
 - Per-trial identifiers, assignment manifests, reported token usage, elapsed time, and a CSV export for manual grading. Raw prompts and replies stay out of the export.
 - Recovery after interrupted runs. The runner pauses queued work on recognized usage limits. Resume keeps completed results and archives failed attempts.
@@ -42,13 +42,13 @@ All 52 assignments completed, including 30 resumed after a usage limit. The base
 
 ### Upgrading
 
-Existing skill installations are unchanged. No reinstall is required. For contributors, the runner now uses baseline, automatic and explicit conditions. The previous `--cue` option and flat output format have been replaced. Use a new output folder and follow the [evaluation guide](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/README.md). Older evidence can still be inspected with the v0.3.0 tools.
+Existing skill installations are unchanged. No reinstall is required. For contributors, the runner now uses baseline, automatic and explicit conditions. The previous `--cue` option and flat output format have been replaced. Use a new output folder and follow the [evaluation guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.4.0/evals/README.md). Older evidence can still be inspected with the v0.3.0 tools.
 
-[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.3.0...v0.4.0)
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.3.0...v0.4.0)
 
-## [0.3.0](https://github.com/vishnu-itachi/software-factory/compare/v0.2.0...v0.3.0) — 2026-12-24
+## [0.3.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.2.0...v0.3.0) — 2026-12-24
 
-This release tests how agents handle task acceptance, stale evidence and committed branches. The [evaluation report](https://github.com/vishnu-itachi/software-factory/blob/v0.3.0/evals/README.md) includes seven paired Codex trials, the scoring rubric and instructions to reproduce the runs.
+This release tests how agents handle task acceptance, stale evidence and committed branches. The [evaluation report](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.3.0/evals/README.md) includes seven paired Codex trials, the scoring rubric and instructions to reproduce the runs.
 
 ### Added
 
@@ -68,20 +68,20 @@ In the acceptance pair, the baseline agent committed and amended the patch. The 
 
 ### Upgrading
 
-All skill names are unchanged. Back up customizations before refreshing the 12 skill folders using the [installation guide](https://github.com/vishnu-itachi/software-factory/blob/v0.3.0/README.md#install-with-npx-skills). Live evaluations are optional.
+All skill names are unchanged. Back up customizations before refreshing the 12 skill folders using the [installation guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.3.0/README.md#install-with-npx-skills). Live evaluations are optional.
 
-[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.2.0...v0.3.0)
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.2.0...v0.3.0)
 
-## [0.2.0](https://github.com/vishnu-itachi/software-factory/compare/v0.1.0...v0.2.0) — 2026-12-24
+## [0.2.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.1.0...v0.2.0) — 2026-12-24
 
-Start with the [scenario guide](https://github.com/vishnu-itachi/software-factory/blob/v0.2.0/workflows/README.md) to choose a skill for your task. A worked CSV export example follows one request from the first repository search through implementation, testing and review.
+Start with the [scenario guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.2.0/workflows/README.md) to choose a skill for your task. A worked CSV export example follows one request from the first repository search through implementation, testing and review.
 
 ### Added
 
 - Installation and usage instructions for GitHub Copilot CLI and VS Code alongside Codex, Claude Code, Amp and OpenCode.
 - Labels for all 43 reusable prompts so you can see which ones plan, inspect, run checks or change files.
 - GitHub Actions checks for skill metadata, prompt counts and labels, local links and installation in a clean project. External links are checked weekly.
-- An [MIT license](https://github.com/vishnu-itachi/software-factory/blob/v0.2.0/LICENSE) for the original skills, prompts and documentation.
+- An [MIT license](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.2.0/LICENSE) for the original skills, prompts and documentation.
 
 ### Changed
 
@@ -97,10 +97,10 @@ Start with the [scenario guide](https://github.com/vishnu-itachi/software-factor
 
 ### Upgrading from 0.1.0
 
-All 12 skill names are unchanged. To pick up the revised instructions, refresh the four skills above using the [installation guide](https://github.com/vishnu-itachi/software-factory/blob/v0.2.0/README.md#install-with-npx-skills). Back up local customizations first because the installer can replace same-name folders. The documented skills CLI requires Node.js 22.20.0 or newer.
+All 12 skill names are unchanged. To pick up the revised instructions, refresh the four skills above using the [installation guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.2.0/README.md#install-with-npx-skills). Back up local customizations first because the installer can replace same-name folders. The documented skills CLI requires Node.js 22.20.0 or newer.
 
-[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.1.0...v0.2.0)
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.1.0...v0.2.0)
 
-## [0.1.0](https://github.com/vishnu-itachi/software-factory/tree/v0.1.0) — 2026-12-24
+## [0.1.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/tree/v0.1.0) — 2026-12-24
 
 Initial collection of 12 standalone agent skills and 49 prompt notes and templates, including adaptations from 22 Ghostty coding sessions.
