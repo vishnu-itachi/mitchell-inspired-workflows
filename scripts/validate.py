@@ -59,7 +59,7 @@ def main():
     parser.add_argument("--external", action="store_true", help="also check HTTPS links with curl")
     args = parser.parse_args()
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
-    require(len(skills) == 12, "Expected 12 skill directories")
+    require(len(skills) == 13, "Expected 12 workflow skills and the Itachi Mode shortcut")
     readme = (ROOT / "README.md").read_text()
     for folder in skills:
         validate_skill(folder)
@@ -88,7 +88,7 @@ def main():
                 headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
                 ids = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                 require(anchor in ids, f"{doc}: missing heading {link}")
-    print("Validated 12 skills, 49 entries and local links.")
+    print(f"Validated {len(skills)} skills, 49 entries and local links.")
     if args.external:
         with ThreadPoolExecutor(max_workers=5) as pool:
             missing = sum(pool.map(check_url, sorted(urls)))

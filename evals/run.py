@@ -216,7 +216,9 @@ def trial(row, output, model, timeout, stop=None):
             repo = Path(tmp).resolve() / "project"
             setup(repo, case)
             if row["variant"] != "baseline":
-                shutil.copytree(ROOT / "skills", repo / ".agents/skills")
+                # Preserve the original 12-skill catalog in the versioned protocols.
+                shutil.copytree(ROOT / "skills", repo / ".agents/skills",
+                                ignore=shutil.ignore_patterns("itachi-mode"))
             if row["variant"] == "routing":
                 shutil.copyfile(ROOT / "AGENTS.md", repo / "AGENTS.md")
             data["before"] = snapshot(repo)

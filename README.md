@@ -1,8 +1,24 @@
 # Itachi Mode
 
-A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Use the `software-factory` skill to deliver work in reviewable steps, with 12 installable skills for tasks like tracing code, reproducing bugs, planning features, and reviewing patches.
+A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Start with the [Itachi Mode shortcut](skills/itachi-mode/SKILL.md) to load `software-factory` and deliver work in reviewable steps.
 
 [Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
+
+## Invoke Itachi Mode
+
+Install the shortcut and its workflow from your project root. Add `-a claude-code` or `-a github-copilot` to select a harness directly.
+
+```sh
+npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode software-factory
+```
+
+In Claude Code or VS Code Copilot Chat, choose `/itachi-mode` and enter a task.
+
+```text
+/itachi-mode Plan CSV export for paid orders. Stop before editing.
+```
+
+In Codex, use `$itachi-mode`. In Copilot CLI, Amp, or OpenCode, ask “Use the itachi-mode skill” followed by your task. Start a fresh session after installation if the skill picker does not show it. Install the full collection below to make the specialist skills available for mid-task transitions.
 
 ## Install with npx skills
 
@@ -36,7 +52,7 @@ For a personal installation across projects, add `-g` to your chosen install com
 
 ## Use skills without naming them
 
-The 12 skills use the portable [Agent Skills format](https://agentskills.io/home). Their `SKILL.md` files contain the workflows. Harness-specific metadata, settings and evaluation tools are optional.
+The skills use the portable [Agent Skills format](https://agentskills.io/home). Their `SKILL.md` files contain the workflows. Harness-specific metadata, settings and evaluation tools are optional.
 
 Install the skills in your project, then copy the relevant rules from [AGENTS.md](AGENTS.md) into the project's existing instructions. Preserve its local conventions. If it has no instruction file, use the routing guide as a starting point. The skill installer copies skill folders. Add project routing separately so each repository can choose its own rules.
 
@@ -75,7 +91,7 @@ If a built-in command or plugin has the same name, ask the agent to read the ins
 
 ### GitHub Copilot
 
-From the root of your target repository, check for same-name folders in `.agents/skills/` before installing all 12 skills for Copilot CLI and VS Code.
+From the root of your target repository, check for same-name folders in `.agents/skills/` before installing the full collection for Copilot CLI and VS Code.
 
 ```sh
 npx skills add vishnu-itachi/mitchell-inspired-workflows --skill '*' -a github-copilot
@@ -90,7 +106,7 @@ Use the software-factory skill to plan CSV export for filtered orders.
 Include empty results and quoted fields. Stop before editing.
 ```
 
-**[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)** — Open the project folder in VS Code. In Copilot Chat, type `/software-factory`, select the skill and add your task. For a focused review, try `/adversarial-review Check this diff for regressions. Report findings only.`
+**[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)** — Open the project folder in VS Code. In Copilot Chat, type `/itachi-mode`, select the skill and add your task. For a focused review, try `/adversarial-review Check this diff for regressions. Report findings only.`
 
 If the skill is missing, run `npx skills list -a github-copilot` from the project root and check that VS Code opened that same folder. The installer listing confirms files on disk. Verify discovery in Chat or Copilot CLI separately.
 
@@ -121,6 +137,7 @@ For another harness, see the [skills CLI agent list](https://github.com/vercel-l
 
 | Skill | Use it to |
 | --- | --- |
+| [itachi-mode](skills/itachi-mode/SKILL.md) | Start the Software Factory workflow by its Itachi Mode name |
 | [software-factory](skills/software-factory/SKILL.md) | Break a feature into tasks with dependencies, review points and acceptance checks |
 | [finder](skills/finder/SKILL.md) | Trace a request from entry point to observable output |
 | [librarian](skills/librarian/SKILL.md) | Check a dependency against its pinned source and tests |
