@@ -74,6 +74,35 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(len(list(schedule(["local"], 3))), 9)
         self.assertFalse(any(r["variant"] == "explicit" for r in rows if not CASES[r["case"]][0]))
 
+    def test_discovery_assigns_all_arms_without_explicit_invocation(self):
+        rows = list(schedule(["accept", "definition", "accept"], discovery=True))
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(len({r["id"] for r in rows}), 9)
+        self.assertEqual({r["variant"] for r in rows}, {"default", "descriptions", "routing"})
+
+    def test_discovery_interventions_leave_the_prompt_unchanged(self):
+        captured = {}
+        original = subprocess.run
+
+        def observe(argv, **kwargs):
+            if argv[0] != "codex":
+                return original(argv, **kwargs)
+            repo = kwargs["cwd"]
+            captured["args"] = argv
+            captured["routing"] = (repo / "AGENTS.md").exists()
+            self.assertTrue((repo / ".agents/skills/finder/SKILL.md").exists())
+            return subprocess.CompletedProcess(argv, 0, '{"type":"turn.completed","usage":{}}\n', "")
+
+        prompts = set()
+        with tempfile.TemporaryDirectory() as tmp, patch("run.subprocess.run", side_effect=observe):
+            for row in schedule(["local"], discovery=True):
+                self.assertTrue(trial(row, Path(tmp), "sample", 10))
+                prompts.add(captured["args"][-1])
+                self.assertEqual("omit_skill_descriptions" in captured["args"],
+                                 row["variant"] == "descriptions")
+                self.assertEqual(captured["routing"], row["variant"] == "routing")
+        self.assertEqual(len(prompts), 1)
+
     def test_resume_preserves_completed_trials_and_archives_errors(self):
         rows = list(schedule(["accept"]))
         with tempfile.TemporaryDirectory() as tmp:

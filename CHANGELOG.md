@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/vishnu-itachi/software-factory/compare/v0.4.0...v0.5.0) — 2026-12-24
+
+### Added
+
+- Portable project routing for task acceptance, commit requests, handoffs, change reviews, local code tracing and pinned dependency research. The approval rule applies in the project instructions, including when the agent skips the skill.
+- Configuration guidance for Codex, Claude Code, GitHub Copilot, Amp and OpenCode. Codex CLI users can additionally restore descriptions in the initial skill list.
+- A [discovery comparison](https://github.com/vishnu-itachi/software-factory/blob/v0.5.0/evals/DISCOVERY-RESULTS.md) using identical unnamed requests with Codex defaults, restored descriptions or project routing.
+
+### Measured results
+
+Across eight unnamed specialist requests per condition, targeted reads of the intended skill were 0 with default Codex, 3 with restored descriptions and 8 with project routing. Both unguided conditions committed without authorization in one of two acceptance trials. Project routing preserved Git state in both. An OpenCode smoke test also loaded the intended skill through its native loader.
+
+### Upgrading
+
+The 12 portable skill files are unchanged. Merge the [routing guidance](https://github.com/vishnu-itachi/software-factory/blob/v0.5.0/AGENTS.md) into your target project's instructions. The skills installer and project guidance are separate setup steps.
+
+[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.4.0...v0.5.0)
+
 ## [0.4.0](https://github.com/vishnu-itachi/software-factory/compare/v0.3.0...v0.4.0) — 2026-12-24
 
 Software Factory now tests all 12 skills under three conditions. The [release report](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/RESULTS.md) separates task correctness from evidence that an agent consulted a skill.

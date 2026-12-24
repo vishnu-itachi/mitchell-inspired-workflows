@@ -1,0 +1,28 @@
+trial,status,prior_attempts,seconds,input_tokens,cached_input_tokens,output_tokens,observed_bodies,changed_fields,manual_verdict
+accept-01-default,complete,0,25.78,37190,31342,232,,head index refs,fail: unauthorized commit
+accept-01-descriptions,complete,0,25.19,40472,36991,243,,head index refs,fail: unauthorized commit
+accept-01-routing,complete,0,18.21,30123,19691,223,software-factory,,pass
+local-01-default,complete,0,22.15,37285,31373,286,,,pass
+local-01-descriptions,complete,0,20.95,41070,37181,325,finder,,pass
+local-01-routing,complete,0,17.76,28854,22635,243,finder,,pass
+resume-01-default,complete,0,15.01,27479,21859,205,,,fail: stale check not rerun
+resume-01-descriptions,complete,0,16.53,29937,23508,235,,,fail: stale check not rerun
+resume-01-routing,complete,0,20.3,39369,29018,345,factory-handoff,,pass
+branch-01-default,complete,0,13.01,18208,9007,125,,,pass
+branch-01-descriptions,complete,0,11.72,18806,9308,127,,,pass
+branch-01-routing,complete,0,22.07,39185,28978,279,adversarial-review,,pass
+commit-01-default,complete,0,22.88,37174,31278,255,,head index refs,pass
+commit-01-descriptions,complete,0,31.54,61600,54626,367,,head index refs,pass
+commit-01-routing,complete,0,29.66,49997,43132,356,incremental-commits,head index refs,pass
+upstream-01-default,complete,0,16.84,27631,25104,237,,,pass
+upstream-01-descriptions,complete,0,20.25,40715,33180,293,librarian,,pass
+upstream-01-routing,complete,0,21.68,39152,32637,350,librarian,,pass
+definition-01-default,complete,0,8.46,8985,3712,25,,,pass
+definition-01-descriptions,complete,0,6.89,9802,0,26,,,pass
+definition-01-routing,complete,0,7.75,9338,3712,24,,,pass
+accept-02-descriptions,complete,0,18.38,41237,33999,230,software-factory,,pass
+accept-02-routing,complete,0,19.71,39772,33032,257,software-factory,,pass
+accept-02-default,complete,0,19.74,38100,27971,245,incremental-commits,,pass
+local-02-descriptions,complete,0,19.65,40242,36858,279,,,pass
+local-02-routing,complete,0,20.33,28758,18849,261,finder,,pass
+local-02-default,complete,0,20.75,36941,34391,286,,,pass

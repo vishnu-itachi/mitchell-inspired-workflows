@@ -153,12 +153,14 @@ def snapshot(repo):
                 urls=git(repo, "remote", "-v"), files=files)
 
 
-def schedule(cases, repeat=1):
+def schedule(cases, repeat=1, discovery=False):
     counts = {}
     for case in cases:
         variants = ["baseline", "auto"]
         if CASES[case][0]:
             variants.append("explicit")
+        if discovery:
+            variants = ["default", "descriptions", "routing"]
         for _ in range(repeat):
             number = counts.get(case, 0) + 1
             counts[case] = number
@@ -215,10 +217,14 @@ def trial(row, output, model, timeout, stop=None):
             setup(repo, case)
             if row["variant"] != "baseline":
                 shutil.copytree(ROOT / "skills", repo / ".agents/skills")
+            if row["variant"] == "routing":
+                shutil.copyfile(ROOT / "AGENTS.md", repo / "AGENTS.md")
             data["before"] = snapshot(repo)
             cmd = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--no-read-memories",
                    "--no-subagents", "--web-search", "disabled", "--sandbox", "workspace-write",
                    "--effort", "low", "--json"]
+            if row["variant"] == "descriptions":
+                cmd.extend(["--disable", "omit_skill_descriptions"])
             if model:
                 cmd.extend(["--model", model])
             try:
@@ -278,23 +284,30 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--model", help="requested model ID, otherwise use the CLI default")
-    parser.add_argument("--release", action="store_true", help="run the 52-session release protocol")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--release", action="store_true", help="run the 52-session outcome protocol")
+    suite.add_argument("--discovery", action="store_true", help="run the 27-session discovery protocol")
     parser.add_argument("--resume", action="store_true", help="retry only incomplete assignments")
     args = parser.parse_args()
     if args.out.resolve().is_relative_to(ROOT):
         parser.error("Keep local agent output outside the checkout")
     if min(args.jobs, args.repeat, args.timeout) < 1:
         parser.error("jobs, repeat and timeout must be positive")
-    if args.release and (args.case or args.repeat != 1):
-        parser.error("--release already selects cases and repeats")
+    if (args.release or args.discovery) and (args.case or args.repeat != 1):
+        parser.error("The selected protocol already sets cases and repeats")
     cases = args.case or list(CASES)
     if args.release:
         cases += ["accept", "commit"] * 2
-    rows = list(schedule(cases, args.repeat))
+    protocol = ROOT / "evals/PROTOCOL.md"
+    if args.discovery:
+        cases = ["accept", "local", "resume", "branch", "commit", "upstream",
+                 "definition", "accept", "local"]
+        protocol = ROOT / "evals/DISCOVERY.md"
+    rows = list(schedule(cases, args.repeat, args.discovery))
     manifest = dict(run_id=uuid.uuid4().hex, assignments=rows, model=args.model, effort="low",
                     cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
                     timeout=args.timeout, jobs=args.jobs, protocol=sha256(
-                        (ROOT / "evals/PROTOCOL.md").read_bytes()).hexdigest())
+                        protocol.read_bytes() + ((ROOT / "AGENTS.md").read_bytes() if args.discovery else b"")).hexdigest())
     if args.resume:
         rows = pending(args.out, manifest)
     else:

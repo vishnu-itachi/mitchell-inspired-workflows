@@ -34,6 +34,33 @@ npx skills add vishnu-itachi/software-factory --skill '*' -a codex claude-code a
 
 For a personal installation across projects, add `-g` to your chosen install command. Check installed skills with `npx skills list` or `npx skills list -g`. Start a fresh agent session in the project after installing.
 
+## Use skills without naming them
+
+The 12 skills use the portable [Agent Skills format](https://agentskills.io/home). Their `SKILL.md` files contain the workflows. Harness-specific metadata, settings and evaluation tools are optional.
+
+Install the skills in your project, then copy the relevant rules from [AGENTS.md](AGENTS.md) into the project's existing instructions. Preserve its local conventions. If it has no instruction file, use the routing guide as a starting point. The skill installer copies skill folders. Add project routing separately so each repository can choose its own rules.
+
+| Harness | Where to put project routing |
+| --- | --- |
+| Codex | Project-root `AGENTS.md`. [Project instructions](https://developers.openai.com/codex/guides/agents-md) |
+| Claude Code | Use `AGENTS.md` where supported and selected. If your project uses `CLAUDE.md`, add the rules there or import them with `@AGENTS.md`. [Project memory and precedence](https://code.claude.com/docs/en/memory#agentsmd) |
+| GitHub Copilot | Use project-root `AGENTS.md` for CLI and supported VS Code agent sessions. In the CLI, use `/instructions` to confirm it loaded. [Copilot CLI instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) · [VS Code instructions](https://code.visualstudio.com/docs/agents/customization/custom-instructions) |
+| Amp | Project-root `AGENTS.md`. Reload configuration in an existing thread. [Amp instructions](https://ampcode.com/docs/customize/agents-md) |
+| OpenCode | Project-root `AGENTS.md`. [OpenCode rules](https://opencode.ai/docs/rules/) |
+
+Try a normal request such as “Trace how this route reaches the order filter” or “Resume from the checkpoint and verify the last result.” Prefer routing for tasks where the workflow matters. For approval-sensitive work, use read-only permissions when Git writes must be impossible.
+
+### Codex CLI description setting
+
+Starting with Codex CLI 0.176.0, the default initial skill list omits descriptions. To include them, add this key to the existing `[features]` section of `~/.codex/config.toml` and restart Codex.
+
+```toml
+[features]
+omit_skill_descriptions = false
+```
+
+For a single noninteractive run, pass `codex exec --disable omit_skill_descriptions`. This setting applies to Codex CLI. Project routing uses the instruction file supported by your harness. See the [Codex skills docs](https://learn.chatgpt.com/docs/build-skills) and the [discovery results](evals/DISCOVERY-RESULTS.md).
+
 ## Use your agent harness
 
 | Harness | Project install | First request |
@@ -126,7 +153,7 @@ Inspired by [Mitchell Hashimoto’s interview](https://youtu.be/sz_d8Lw6_Sk?t=21
 
 ## Validation
 
-Pushes to `main` and pull requests run 16 offline regression tests and check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
+Pushes to `main` and pull requests run 18 offline regression tests and check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
 
 The [live Codex evaluation](evals/README.md) compares baseline, automatic discovery and explicit invocation. Read the [0.4.0 results](evals/RESULTS.md) before choosing a workflow. Live sessions are opt-in and consume model usage.
 

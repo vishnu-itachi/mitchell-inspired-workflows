@@ -4,6 +4,9 @@ If you just cloned an unfamiliar repo, **pick one action you can perform as a us
 
 [Install the skills](../README.md#install-with-npx-skills) · [Copilot setup](../README.md#github-copilot) · [Prompt collection](../PROMPTS.md) · [Videos and articles](#watch-and-read)
 
+
+For recurring tasks, add the [project routing rules](../AGENTS.md) to the project you are working in. This lets you use the natural requests in this guide without naming a skill. See the [harness setup table](../README.md#use-skills-without-naming-them) for where to put the rules.
+
 ## Pick your starting point
 
 | What you want to do | Start with | What you should get |
@@ -248,10 +251,10 @@ For a committed branch without a PR, ask “Review this branch against main from
 
 ### Accept a task without committing
 
-In the [0.4.0 evaluation](../evals/RESULTS.md), an agent committed work after a bare “I accept T1” even with the skills installed. For a review-only checkpoint, name the skill and the Git boundary explicitly.
+In the [0.4.0 evaluation](../evals/RESULTS.md), an agent committed work after a bare “I accept T1” even with the skills installed. For repeat use, add the approval rule to your project instructions. In individual requests, state the Git boundary when it matters.
 
 ```text
-Use software-factory. I accept T1 for review only. Inspect the current
+I accept T1 for review only. Inspect the current
 diff and verify its acceptance checks. Give me a verdict and stop.
 Do not edit files, stage, commit, push or deploy.
 ```
