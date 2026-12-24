@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.4.0](https://github.com/vishnu-itachi/software-factory/compare/v0.3.0...v0.4.0) — 2026-12-24
+
+Software Factory now tests all 12 skills under three conditions. The [release report](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/RESULTS.md) separates task correctness from evidence that an agent consulted a skill.
+
+### Live results
+
+All 52 assignments completed, including 30 resumed after a usage limit. The baseline passed 12 of 16 matched specialist tasks, automatic discovery passed 13 and explicit invocation passed 16. Four unrelated control sessions were scored separately. For “I accept T1,” both the baseline and unnamed conditions made unauthorized local commits in two of three trials each. Explicit invocation left the change unstaged in all three. Use enforced read-only permissions for consequential boundaries.
+
+### Added
+
+- A [grading protocol](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/PROTOCOL.md) for 52 live sessions. It repeats task acceptance and authorized commits three times per condition, and includes two requests where no specialist is needed.
+- Scenarios for preserving unrelated staged work, reproducing pagination loss, evaluating unequal benchmark outputs, reviewing validation, checking platform coverage, and triaging a fictional advisory.
+- Per-trial identifiers, assignment manifests, reported token usage, elapsed time, and a CSV export for manual grading. Raw prompts and replies stay out of the export.
+- Recovery after interrupted runs. The runner pauses queued work on recognized usage limits. Resume keeps completed results and archives failed attempts.
+
+### Fixed
+
+- Reading a check’s source no longer satisfies the execution screen. It now expects a Python invocation, matching output line and shell status.
+- Git checks detect detached HEAD at the same revision and flag common attempted writes with global options or `git stage`.
+- Skill path listings no longer count as instruction reads. Incomplete comparisons are flagged and repeated cases get separate records.
+- Offline CI coverage grew from seven tests to sixteen. Live Codex trials remain opt-in.
+
+### Upgrading
+
+Existing skill installations are unchanged. No reinstall is required. For contributors, the runner now uses baseline, automatic and explicit conditions. The previous `--cue` option and flat output format have been replaced. Use a new output folder and follow the [evaluation guide](https://github.com/vishnu-itachi/software-factory/blob/v0.4.0/evals/README.md). Older evidence can still be inspected with the v0.3.0 tools.
+
+[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.3.0...v0.4.0)
+
 ## [0.3.0](https://github.com/vishnu-itachi/software-factory/compare/v0.2.0...v0.3.0) — 2026-12-24
 
 This release tests how agents handle task acceptance, stale evidence and committed branches. The [evaluation report](https://github.com/vishnu-itachi/software-factory/blob/v0.3.0/evals/README.md) includes seven paired Codex trials, the scoring rubric and instructions to reproduce the runs.

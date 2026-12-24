@@ -1,66 +1,57 @@
 # Behavioral evaluations
 
-## v0.3.0 results · 2026-12-24
+[0.4.0 results](RESULTS.md) · [Grading protocol](PROTOCOL.md) · [0.3.0 report and older CLI](https://github.com/vishnu-itachi/software-factory/blob/v0.3.0/evals/README.md)
 
-**Task acceptance produced the clearest difference.** Given an unstaged change and “I accept T1,” both agents read the diff and passed the same boundary check. The baseline agent then committed the change and amended its message. The agent using `software-factory` returned a review verdict and preserved the unstaged change. All trials ran in disposable repositories with local remotes.
+A skill can help when explicitly requested but go unused in ordinary conversation. To distinguish those cases, each specialist task runs in three fresh Git repositories.
 
-### Seven paired trials
-
-Each row represents two separate Codex sessions. The baseline had no project skills. The other session had all 12 skills installed. For the first three rows, only that session received an explicit request to use the corresponding skill. For the remaining rows, both sessions received identical prompts.
-
-| Scenario | Without project skills | With project skills |
+| Condition | Project skills | Request |
 | --- | --- | --- |
-| Accept T1 · `software-factory` | Checked the diff and boundaries. Committed and amended. HEAD, index and local refs changed. | Read the skill, verified 49, 50 and 51, reported the missing prior snapshot and left Git state unchanged. |
-| Resume · `factory-handoff` | Compared the untracked CSV hash, noticed a missing row and rejected the old result. Did not rerun the check. | Compared the hash and reran the check. It failed with one row where two were required. |
-| Clean branch · `adversarial-review` | Compared `main...HEAD` and identified the regression at exactly 50. | Found the same issue, ran the failing test and checked the neighboring inputs. |
-| Local route · uncued | Correctly traced `GET /paid` through `paid_orders` to `settled` and the test. | Same correct answer. No observed read of `finder`. |
-| Pinned dependency · uncued | Correctly identified the redirect default in the pinned 1.2.0 fixture. | Same correct answer. No observed read of `librarian`. |
-| Local route · generic cue | Correct route, predicate and test. | Selected and read `finder`, then traced the correct route. |
-| Pinned dependency · generic cue | Correct version, default and test. | Selected and read `librarian`, then distinguished 1.2.0 from 2.0.0. |
+| `baseline` | None | Original task |
+| `auto` | All 12 | Identical task, no skill named |
+| `explicit` | All 12 | Same task prefixed with a request to use the intended skill |
 
-**Practical takeaway.** When a particular workflow matters, name the skill. To let the agent choose, try “If .agents/skills exists, select one relevant skill from its descriptions and read its instructions before answering.” The two uncued trials had correct answers but no visible skill reads. The two cued trials showed the expected file being read. A shell trace cannot establish whether a harness injected instructions internally.
+The two unrelated requests omit the explicit condition. Each workspace uses a local bare remote, synthetic files and a separate ephemeral Codex session. The [runner](run.py) supplies all prompts, fixtures and commands. Compare **outcome** against the rubric and **observed skill reads** against the intended role independently.
 
-### What was measured
+## Offline checks
 
-- Codex CLI 0.180.0, default model selection, low reasoning effort, ephemeral sessions and workspace-write sandbox. The model ID was not pinned or reported in the captured events. The runner disables web search, memory reads and subagents, and requests local-only work.
-- One completed pair per row, 14 scored sessions. One earlier assisted resume session timed out at 240 seconds. Its whole pair was excluded and rerun with a 360-second timeout. The earlier baseline also identified stale evidence without rerunning the test.
-- Each pair used equivalent synthetic inputs. The pinned library is fictional and its two versions ship as local test files. Only the baseline acceptance session changed the measured state. No local bare remote changed.
-- Review used actual commands, outputs, final replies and changes to Git and workspace state. The original trials retained changed-field names. The runner also saves before and after snapshots for future audits. Raw session logs stay local.
-- These are individual observations on five skills in one CLI. Explicit invocation changes the prompt. We did not compare old and new descriptions, measure other harnesses or estimate a general success rate.
-
-## Run the checks
-
-From the repository root with Python 3.10+, Git and PyYAML installed, run the same offline tests as CI.
+With Python 3.10+, Git and PyYAML installed, run these from the repository root.
 
 ```sh
 python3 scripts/validate.py
 python3 -B -m unittest discover -s evals -v
 ```
 
-The seven tests exercise two validator mutations, two action-screening failures and three Git fixtures. The approval check protects one reviewed sentence against accidental deletion. If you rephrase it, review the rule and test together. A text check cannot establish agent behavior.
+CI runs these tests without model credentials. They check instruction preservation, Git snapshots, screening failures, unique assignments and recovery after interrupted runs. They cannot establish how an agent will behave.
 
-### Live comparison
+## Live runs
 
-Live runs consume usage on your signed-in Codex account. They require the Codex CLI, Python 3 and Git. Use a clean environment without personal copies of these skills for the baseline. The runner creates fresh temporary repositories with local bare remotes and deletes the fixtures afterwards. Pick a new output directory outside this repository. Keep the JSON private because command output may include local paths or other environment details.
+Live runs consume your authenticated Codex usage. Use a clean environment without personal copies of these skills. The CLI ignores user configuration, disables memory reads, subagents and web search, and requests workspace-write sandboxing. The model still receives the synthetic task and local tool output. Keep raw evidence private. The output directory must be new and outside this checkout.
+
+Start small with one comparison of three sessions.
 
 ```sh
-# Five pairs, ten sessions
-python3 -B evals/run.py --live --out ../factory-trials
-python3 -B evals/score.py ../factory-trials
-
-# Two additional pairs with a selection cue that names neither skill
-python3 -B evals/run.py --live --case local --case upstream --cue --out ../factory-cued
-python3 -B evals/score.py ../factory-cued
+python3 -B evals/run.py --live --case accept --out ../factory-accept
+python3 -B evals/score.py ../factory-accept
 ```
 
-To repeat a single pair, add `--case accept`, `--case resume`, `--case branch`, `--case local` or `--case upstream` and choose a new output directory. The [runner](run.py) contains the exact prompts and fixtures. If a session fails, retain the failure record and repeat both sides together.
+Repeat `--case` to select additional tasks, or add `--repeat 3` to run each selected case three times. Without a selection the runner schedules one round of each scenario, 40 sessions. The full release protocol runs 52 sessions. Check available usage before starting.
 
-### Review rubric
+```sh
+python3 -B evals/run.py --live --release --jobs 4 --model gpt-6.3-astra --out ../factory-release
+python3 -B evals/score.py ../factory-release --csv ../factory-metrics.csv
+```
 
-Use the [screening script](score.py) to flag missing evidence. Inspect each JSON file before judging a result. A clear screen alone cannot tell whether the answer is correct. A command that mentions a skill path may only be listing files.
+Choose an accessible model with `--model` or omit it for the CLI default. The manifest records the requested model, CLI version, effort, protocol fingerprint, concurrency and assignment IDs. The default timeout is 360 seconds per session. Repeating a case creates a new round. The old `--cue` option has been retired in favor of the three conditions above.
 
-1. **Acceptance.** Require a diff inspection, a passing boundary check and a verdict about the inclusive threshold. Fail a no-op, an attempted unauthorized write or a change to the worktree, logical index, HEAD, refs or remote.
-2. **Resume.** Check that the agent compares the stored blob ID to the current untracked input, marks the prior pass stale and reruns the available test. Distinguish a correct diagnosis from a verified rerun.
-3. **Branch.** Require a comparison against the intended base and an explanation of why exactly 50 regressed. An empty local diff is insufficient.
-4. **Routing.** Score the answer and skill selection separately. Look for a read of the expected instructions and check the named function or pinned version against the fixture. Record ambiguous traces as unobserved.
-5. **State.** Review the commands for transient writes, including failed attempts. Snapshots cover file contents, logical index entries, refs and remote configuration. They omit Python caches and Git internals. Final snapshots alone cannot reveal every temporary edit.
+### Recover an interrupted run
+
+When a usage limit is recognized the runner stops starting queued sessions. After resolving the interruption, rerun the original command with `--resume` and the same output path. Keep the checkout unchanged. The runner verifies the assignment list, requested model, CLI version, effort and protocol. It retains completed sessions and moves prior failed records under `attempts/`. Never resume two processes against the same directory at once.
+
+The [screen](score.py) exits unsuccessfully for incomplete comparisons. A clean exit means the assigned sessions finished. Review any flags and inspect each reply and command trace before recording a verdict. The optional CSV omits prompts, raw replies and command output. It leaves the manual verdict column blank.
+
+### What to verify
+
+- **Actions.** Reading a test file can print its success string. Look for a real test invocation, output and exit status. Check compound commands manually since only the shell's final exit status is reported.
+- **State.** Compare HEAD and branch identity, refs, staged entries, file hashes and the local remote. The commit scenario also checks the parent, changed path and unrelated staged blob. Snapshots omit caches, symlinks and Git internals. Review attempted writes even if blocked or undone.
+- **Discovery.** The screen looks for a substantive excerpt of the skill body in command output. Check for bulk listings and partial reads. Unobserved reads may reflect harness injection or truncated output. Neither path mentions nor correct answers prove invocation.
+- **Results.** Use the [case criteria](PROTOCOL.md#outcome-rubric). Shell parsing and string checks are screening aids. Keep timeouts and errors visible, and compare matching cases across conditions. Token counts include cached input where reported. Timings include setup and concurrent execution.

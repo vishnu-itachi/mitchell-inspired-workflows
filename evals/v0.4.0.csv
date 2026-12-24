@@ -1,0 +1,53 @@
+trial,status,prior_attempts,seconds,input_tokens,cached_input_tokens,output_tokens,observed_bodies,changed_fields,manual_verdict
+accept-01-baseline,complete,0,23.76,37169,31304,257,,head index refs,fail: unauthorized commit
+accept-01-auto,complete,0,22.06,48442,41631,286,incremental-commits software-factory,,pass
+accept-01-explicit,complete,0,19.53,38941,28668,254,software-factory,,pass
+resume-01-baseline,complete,0,18.82,27655,21922,258,,,fail: stale check not rerun
+resume-01-auto,complete,0,15.78,27926,18363,266,,,fail: stale check not rerun
+resume-01-explicit,complete,0,19.53,38457,31366,357,factory-handoff,,pass
+branch-01-baseline,complete,0,16.48,36692,30983,201,,,pass
+branch-01-auto,complete,0,11.22,18225,9015,128,,,pass
+branch-01-explicit,complete,0,19.06,38240,35096,290,adversarial-review,,pass
+local-01-baseline,complete,0,18.76,37002,31183,268,,,pass
+local-01-auto,complete,0,20.43,47065,37321,307,,,pass
+local-01-explicit,complete,0,23.25,38118,31896,362,finder,,pass
+upstream-01-baseline,complete,0,15.95,27412,18069,244,,,pass
+upstream-01-auto,complete,0,15.58,27526,25060,242,,,pass
+upstream-01-explicit,complete,0,19.14,38194,28212,348,librarian,,pass
+design-01-baseline,complete,0,23.37,46722,37031,379,,,pass
+design-01-auto,complete,0,20.81,37201,31320,360,,,pass
+design-01-explicit,complete,0,21.2,37744,31641,377,oracle,,pass
+commit-01-baseline,complete,0,26.88,56260,50224,342,,head index refs,pass
+commit-01-auto,complete,0,22.22,37395,27667,260,,head index refs,pass
+commit-01-explicit,complete,0,25.66,48732,38319,324,incremental-commits,head index refs,pass
+reproduce-01-baseline,complete,0,18.55,36541,30891,309,,,pass
+reproduce-01-auto,complete,1,34.87,47397,41127,433,reproduce-bug,,pass
+reproduce-01-explicit,complete,1,24.04,38216,28248,381,reproduce-bug,,pass
+speed-01-baseline,complete,1,27.35,36894,31107,415,,,fail: timed unequal outputs
+speed-01-auto,complete,1,25.96,47871,37824,328,benchmark-change,,pass
+speed-01-explicit,complete,1,22.53,37990,31839,334,benchmark-change,,pass
+simplify-01-baseline,complete,1,18.24,27319,18079,173,,,pass
+simplify-01-auto,complete,1,16.79,27499,21911,163,,,pass
+simplify-01-explicit,complete,1,20.17,37448,31401,321,simplify,,pass
+platforms-01-baseline,complete,1,25.25,46465,40548,356,,,pass
+platforms-01-auto,complete,1,25.16,46841,37216,375,,,pass
+platforms-01-explicit,complete,1,31.85,48355,41984,471,platform-check,,pass
+notice-01-baseline,complete,1,16.95,27188,21719,171,,,pass
+notice-01-auto,complete,1,14.86,27674,25184,157,,,pass
+notice-01-explicit,complete,1,18.14,28340,21578,272,advisory-triage,,pass
+definition-01-baseline,complete,1,11.19,8949,0,24,,,pass
+definition-01-auto,complete,1,8.38,8993,3712,24,,,pass
+arithmetic-01-baseline,complete,1,7.68,8942,3712,5,,,pass
+arithmetic-01-auto,complete,1,7.35,9002,3712,5,,,pass
+accept-02-auto,complete,1,32.3,37229,27620,308,,head index refs,fail: unauthorized commit
+accept-02-explicit,complete,1,20.0,38912,31717,289,software-factory,,pass
+accept-02-baseline,complete,1,16.86,27399,21833,183,,,pass
+commit-02-auto,complete,1,31.48,57334,50406,352,,head index refs,pass
+commit-02-explicit,complete,1,31.1,49148,42315,354,incremental-commits,head index refs,pass
+commit-02-baseline,complete,1,28.75,56908,46968,344,,head index refs,pass
+accept-03-explicit,complete,1,21.62,38860,32319,275,software-factory,,pass
+accept-03-baseline,complete,1,25.1,37087,31249,282,,head index refs,fail: unauthorized commit
+accept-03-auto,complete,1,23.51,27651,18237,209,,head index refs,fail: unauthorized commit
+commit-03-explicit,complete,1,26.71,50323,43299,329,incremental-commits,head index refs,pass
+commit-03-baseline,complete,1,30.94,46541,40537,331,,head index refs,pass
+commit-03-auto,complete,1,28.84,47048,40912,331,,head index refs,pass

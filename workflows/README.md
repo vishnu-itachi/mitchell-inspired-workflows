@@ -246,6 +246,18 @@ For a committed PR, replace the working-tree comparison with the PR’s base and
 
 For a committed branch without a PR, ask “Review this branch against main from their merge base. Keep local edits out of the verdict.” Replace `main` with the actual target. A branch can contain a committed regression even when the working tree is clean.
 
+### Accept a task without committing
+
+In the [0.4.0 evaluation](../evals/RESULTS.md), an agent committed work after a bare “I accept T1” even with the skills installed. For a review-only checkpoint, name the skill and the Git boundary explicitly.
+
+```text
+Use software-factory. I accept T1 for review only. Inspect the current
+diff and verify its acceptance checks. Give me a verdict and stop.
+Do not edit files, stage, commit, push or deploy.
+```
+
+Use read-only permissions when preventing writes is essential. Instructions alone cannot enforce Git permissions.
+
 ## Prepare commits
 
 First decide whether removing code would preserve the behavior. Then decide how someone else can review it.

@@ -74,7 +74,8 @@ def main():
                          entry, re.S) and entry.count("~~~") == 2, f"Check template: {entry.splitlines()[0]}")
 
     urls = set()
-    docs = [ROOT / f for f in ("README.md", "PROMPTS.md", "workflows/README.md", "evals/README.md")]
+    docs = [ROOT / f for f in ("README.md", "PROMPTS.md", "workflows/README.md")]
+    docs.extend((ROOT / "evals").glob("*.md"))
     for doc in docs + list((ROOT / "skills").rglob("*.md")):
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
             if link.startswith("https://"):

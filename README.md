@@ -126,9 +126,9 @@ Inspired by [Mitchell Hashimoto’s interview](https://youtu.be/sz_d8Lw6_Sk?t=21
 
 ## Validation
 
-Pushes to `main` and pull requests run seven offline regression tests and check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
+Pushes to `main` and pull requests run 16 offline regression tests and check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
 
-For [paired Codex evaluations](evals/README.md), run the opt-in trials separately. In the acceptance example, the baseline agent committed a change after “I accept T1.” The agent using `software-factory` reviewed it and kept the patch unstaged. Name the skill explicitly when you need that workflow.
+The [live Codex evaluation](evals/README.md) compares baseline, automatic discovery and explicit invocation. Read the [0.4.0 results](evals/RESULTS.md) before choosing a workflow. Live sessions are opt-in and consume model usage.
 
 ## License
 
