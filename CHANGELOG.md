@@ -1,8 +1,30 @@
 # Changelog
 
-## Unreleased
+## [0.6.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.5.0...v0.6.0) — 2026-12-24
 
-- Itachi Mode replaces the `software-factory` skill under the `itachi-mode` name. The full workflow now loads directly from that skill. Update existing project routing and invocations to use the new name.
+Itachi Mode takes a feature from implementation through verification and review. The [invocation guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.6.0/README.md#invoke-itachi-mode) shows how to start the workflow or call a specialist directly.
+
+### Changed
+
+- Renamed the project to **Itachi Mode** and the GitHub repository to `vishnu-itachi/mitchell-inspired-workflows`. README and install links use the new URL. The workflow credits Mitchell Hashimoto's approach to building and reviewing software.
+- Replaced the `software-factory` skill with the standalone `itachi-mode` skill. Project routing, examples and the current evaluation runner use the new name. Published evaluation reports retain the name used in their trials.
+
+### Added
+
+- Mid-task transitions for debugging failed checks, exploring design choices, verifying performance claims, reviewing a patch and handing off work. The workflow carries forward the task's acceptance checks and approval boundaries.
+- Direct commands and sample requests for all 12 skills. Use `$skill-name` in Codex, `/skill-name` in VS Code Copilot Chat or a named request in Copilot CLI. Use `itachi-mode` when the same task spans multiple stages.
+
+### Upgrade from 0.5.0
+
+Install `itachi-mode` in the same project or personal scope as the prior skill.
+
+```sh
+npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode
+```
+
+Replace `software-factory` mentions in your project routing and prompts. Remove the old installed copy if it still appears in your skill picker. Install the full collection to make all specialists available during workflow transitions.
+
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.5.0...v0.6.0)
 
 ## [0.5.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.4.0...v0.5.0) — 2026-12-24
 
