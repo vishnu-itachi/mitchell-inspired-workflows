@@ -1,6 +1,6 @@
 ---
 name: finder
-description: "Locate a behavior, ownership boundary or call path within a workspace and return a concise map with evidence."
+description: "Use when tracing a behavior, route, caller or ownership boundary inside the current repository. Map local code paths and tests without edits."
 ---
 
 # Trace behavior through a codebase

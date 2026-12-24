@@ -19,6 +19,13 @@ def validate_skill(folder):
     skill = folder / "SKILL.md"
     parts = skill.read_text().split("---\n", 2)
     require(len(parts) == 3 and not parts[0] and parts[2].strip(), f"{skill}: missing frontmatter or body")
+    body = parts[2]
+    prose = [line for line in body.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    require(prose, f"{skill}: heading without instructions")
+    # Guard a reviewed sentence against accidental deletion. Live trials test behavior.
+    if folder.name == "software-factory":
+        rule = "Task acceptance alone does not authorize staging, committing, pushing or deploying."
+        require(rule in " ".join(body.split()), f"{skill}: missing approval boundary")
     meta = yaml.safe_load(parts[1])
     name = folder.name
     require(isinstance(meta, dict) and meta.get("name") == name, f"{skill}: wrong name")
@@ -67,7 +74,7 @@ def main():
                          entry, re.S) and entry.count("~~~") == 2, f"Check template: {entry.splitlines()[0]}")
 
     urls = set()
-    docs = [ROOT / f for f in ("README.md", "PROMPTS.md", "workflows/README.md")]
+    docs = [ROOT / f for f in ("README.md", "PROMPTS.md", "workflows/README.md", "evals/README.md")]
     for doc in docs + list((ROOT / "skills").rglob("*.md")):
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
             if link.startswith("https://"):

@@ -1,6 +1,6 @@
 ---
 name: reproduce-bug
-description: "Investigate a bug report with a minimal reproducer, negative control and regression evidence before changing production code."
+description: "Use when a reported defect needs independent reproduction or diagnosis before a fix. Isolate a failing input and a nearby control."
 ---
 
 # Reproduce a reported defect independently

@@ -244,6 +244,8 @@ Separate blockers from suggestions. Report only, no edits.
 
 For a committed PR, replace the working-tree comparison with the PR’s base and head. Check that each finding is caused by this change. Ask for one concrete failing input if a finding is speculative.
 
+For a committed branch without a PR, ask “Review this branch against main from their merge base. Keep local edits out of the verdict.” Replace `main` with the actual target. A branch can contain a committed regression even when the working tree is clean.
+
 ## Prepare commits
 
 First decide whether removing code would preserve the behavior. Then decide how someone else can review it.
@@ -272,7 +274,8 @@ Before leaving a session, capture facts another agent cannot infer from the curr
 
 ```text
 Use factory-handoff. Write a checkpoint in this chat with the branch,
-base revision, dirty files, decisions, completed task IDs, last passing
+full HEAD, staged and unstaged patch fingerprints, content hashes for
+relevant non-sensitive untracked inputs, decisions, task IDs, last passing
 command, first failure and next action. Separate my edits from yours.
 Exclude secrets and customer data.
 ```
@@ -281,7 +284,7 @@ Paste the checkpoint into the next session with this request.
 
 ```text
 Use software-factory to resume from the attached checkpoint. Compare
-the branch and diff with the checkpoint, rerun the last relevant
+the branch, patch and untracked hashes with the checkpoint. Rerun each affected
 check, and tell me what changed before starting the next open task.
 ```
 

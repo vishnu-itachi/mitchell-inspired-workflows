@@ -1,6 +1,6 @@
 ---
 name: benchmark-change
-description: "Compare baseline and candidate performance under matched conditions and explain noisy or inconclusive results."
+description: "Use when a speed or resource claim needs comparable baseline and candidate measurements, including checks for noise and unequal outputs."
 ---
 
 # Verify a performance claim with evidence

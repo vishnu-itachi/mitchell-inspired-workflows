@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.3.0](https://github.com/vishnu-itachi/software-factory/compare/v0.2.0...v0.3.0) — 2026-12-24
+
+This release tests how agents handle task acceptance, stale evidence and committed branches. The [evaluation report](https://github.com/vishnu-itachi/software-factory/blob/v0.3.0/evals/README.md) includes seven paired Codex trials, the scoring rubric and instructions to reproduce the runs.
+
+### Added
+
+- An opt-in runner creates disposable Git projects and compares sessions with and without the 12 project skills. A separate screening tool flags missing actions and unexpected changes.
+- Seven offline CI tests cover approval-rule removal, heading-only skills, no-op reviews, blocked commit attempts, changed untracked inputs, clean branches and Git state changes. CI needs no model credentials.
+
+### Changed
+
+- `software-factory` requires an evidence-backed verdict when accepting a task. Acceptance alone grants no permission to stage, commit, push or deploy.
+- `factory-handoff` ties prior checks to the revision, reviewed patch and relevant untracked file hashes. Changed inputs trigger fresh checks.
+- `adversarial-review` compares committed branches against the target merge base even when local diffs are empty. A missing base leaves the review incomplete.
+- All 12 skill descriptions now explain when to select each skill. The workflow guide and checkpoint prompt include the new review and handoff guidance.
+
+### Observed behavior
+
+In the acceptance pair, the baseline agent committed and amended the patch. The skill-assisted agent verified it and left Git state unchanged. Both agents found the branch regression and stale export. Only the assisted session reran the export check. The two unnamed routing requests yielded correct answers without visible skill reads. With a generic selection cue, the agent read the expected skill in both cases. These are single observations per condition in Codex CLI.
+
+### Upgrading
+
+All skill names are unchanged. Back up customizations before refreshing the 12 skill folders using the [installation guide](https://github.com/vishnu-itachi/software-factory/blob/v0.3.0/README.md#install-with-npx-skills). Live evaluations are optional.
+
+[Full comparison](https://github.com/vishnu-itachi/software-factory/compare/v0.2.0...v0.3.0)
+
 ## [0.2.0](https://github.com/vishnu-itachi/software-factory/compare/v0.1.0...v0.2.0) — 2026-12-24
 
 Start with the [scenario guide](https://github.com/vishnu-itachi/software-factory/blob/v0.2.0/workflows/README.md) to choose a skill for your task. A worked CSV export example follows one request from the first repository search through implementation, testing and review.

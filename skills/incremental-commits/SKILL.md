@@ -1,6 +1,6 @@
 ---
 name: incremental-commits
-description: "Plan or create an ordered commit series from mixed edits while preserving the existing index and unrelated work."
+description: "Use when a mixed diff needs splitting into reviewable commits or a commit plan while preserving unrelated staged and unstaged work."
 ---
 
 # Organize a patch into reviewable commits

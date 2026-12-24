@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: "Review a patch for unnecessary abstractions, duplicate checks and low-value tests. Apply reductions when requested."
+description: "Use when reviewing a patch for redundant checks, abstractions or tests. Preserve behavior and apply reductions only when requested."
 ---
 
 # Simplify a diff while preserving behavior

@@ -2,7 +2,7 @@
 
 Twelve installable agent skills for shipping software in reviewable steps. Trace an unfamiliar code path, reproduce a bug, plan a feature, or review a patch before it lands.
 
-[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow) · [Changelog](CHANGELOG.md)
+[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
 
 ## Install with npx skills
 
@@ -126,7 +126,9 @@ Inspired by [Mitchell Hashimoto’s interview](https://youtu.be/sz_d8Lw6_Sk?t=21
 
 ## Validation
 
-Pushes to `main` and pull requests check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
+Pushes to `main` and pull requests run seven offline regression tests and check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
+
+For [paired Codex evaluations](evals/README.md), run the opt-in trials separately. In the acceptance example, the baseline agent committed a change after “I accept T1.” The agent using `software-factory` reviewed it and kept the patch unstaged. Name the skill explicitly when you need that workflow.
 
 ## License
 

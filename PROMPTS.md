@@ -295,8 +295,10 @@ the original mistake.
 
 ~~~text
 Read [spec] and [progress file]. Compare them with the current branch,
-revision and working tree. Return a checkpoint in chat with changed files,
-decisions, commands already run and their outcomes, unverified assumptions,
+revision and working tree. Include full HEAD, a reviewed patch reference
+and hashes of relevant non-sensitive untracked files. Return a checkpoint
+in chat with changed files, decisions, commands already run and their
+outcomes, unverified assumptions,
 open risks and the next action. Redact secrets and private data. Leave files
 unchanged and stop before starting the next milestone.
 ~~~

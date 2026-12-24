@@ -1,6 +1,6 @@
 ---
 name: librarian
-description: "Explain upstream library behavior from version-matched source, documentation and tests when local usage alone is inconclusive."
+description: "Use when a dependency question depends on the library version the project ships. Check the pinned upstream source, documentation and tests."
 ---
 
 # Research a dependency at its pinned version

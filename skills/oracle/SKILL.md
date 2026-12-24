@@ -1,6 +1,6 @@
 ---
 name: oracle
-description: "Provide read-only architecture advice, tradeoff analysis or a second opinion on a hard implementation decision."
+description: "Use when an architecture choice or hard implementation tradeoff needs a read-only second opinion and a reasoned recommendation."
 ---
 
 # Advise on an engineering decision

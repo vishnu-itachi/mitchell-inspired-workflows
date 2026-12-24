@@ -1,6 +1,6 @@
 ---
 name: platform-check
-description: "Build and execute a targeted compatibility matrix for changes affected by operating system, architecture or runtime differences."
+description: "Use when verifying a change across operating systems, architectures or runtimes. Report tested combinations and coverage gaps."
 ---
 
 # Check behavior across supported platforms

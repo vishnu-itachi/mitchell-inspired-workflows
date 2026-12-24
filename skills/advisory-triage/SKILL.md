@@ -1,6 +1,6 @@
 ---
 name: advisory-triage
-description: "Assess an existing security advisory against a project inventory and prepare a private remediation summary."
+description: "Use when a published security advisory needs to be checked against resolved or deployed dependencies. Prepare a private remediation assessment."
 ---
 
 # Triage an existing dependency advisory
