@@ -1,6 +1,4 @@
 interface:
   display_name: "Itachi Mode"
-  short_description: "Start the Software Factory workflow"
-  default_prompt: "Use $itachi-mode to plan a change and identify its acceptance checks."
-policy:
-  allow_implicit_invocation: false
+  short_description: "Plan and deliver reviewable changes"
+  default_prompt: "Use $itachi-mode to add CSV export with a review checkpoint before committing."

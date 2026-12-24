@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Itachi Mode replaces the `software-factory` skill under the `itachi-mode` name. The full workflow now loads directly from that skill. Update existing project routing and invocations to use the new name.
+
 ## [0.5.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.4.0...v0.5.0) — 2026-12-24
 
 ### Added

@@ -13,7 +13,7 @@ For recurring tasks, add the [project routing rules](../AGENTS.md) to the projec
 | --- | --- | --- |
 | [Understand a repository](#explore-a-repository) | [finder](../skills/finder/SKILL.md) | A path through real code and a test you can run |
 | [Turn a vague request into a decision](#clarify-the-problem) | [oracle](../skills/oracle/SKILL.md) | A concrete example, tradeoff and open question |
-| [Add a feature](#build-a-feature) | [software-factory](../skills/software-factory/SKILL.md) | A working slice and checks for the next one |
+| [Add a feature](#build-a-feature) | [itachi-mode](../skills/itachi-mode/SKILL.md) | A working slice and checks for the next one |
 | [Investigate a bug](#reproduce-a-bug) | [reproduce-bug](../skills/reproduce-bug/SKILL.md) | A failing case and a nearby passing case |
 | [Get unstuck](#when-the-agent-keeps-failing) | [oracle](../skills/oracle/SKILL.md) | A discriminating experiment or a different design |
 | [Understand a library](#check-a-dependency) | [librarian](../skills/librarian/SKILL.md) | An upstream answer for the version you ship |
@@ -74,7 +74,7 @@ are defined. Where would I change what happens after I accept a task?
 Where would I change how a reviewer investigates a regression?
 ```
 
-You should land in [the main SKILL.md](../skills/software-factory/SKILL.md). Its frontmatter handles discovery. Its **Close the loop** section governs task acceptance and when to request another review. The [adversarial-review skill](../skills/adversarial-review/SKILL.md) explains how to investigate regressions and report evidence. The [OpenAI metadata](../skills/software-factory/agents/openai.yaml) supplies the display name and example invocation.
+You should land in [the main SKILL.md](../skills/itachi-mode/SKILL.md). Its frontmatter handles discovery. Its **Close the loop** section governs task acceptance and when to request another review. The [adversarial-review skill](../skills/adversarial-review/SKILL.md) explains how to investigate regressions and report evidence. The [OpenAI metadata](../skills/itachi-mode/agents/openai.yaml) supplies the display name and example invocation.
 
 ## Clarify the problem
 
@@ -99,7 +99,7 @@ In [his large-project essay](https://mitchellh.com/writing/building-large-techni
 ### 1. Ask for a plan
 
 ```text
-Use software-factory to plan CSV export for the orders page. Reuse
+Use itachi-mode to plan CSV export for the orders page. Reuse
 the existing authorization, filters and ordering. Export every match
 across pages. Empty results need a header. Preserve the existing list.
 
@@ -298,7 +298,7 @@ Exclude secrets and customer data.
 Paste the checkpoint into the next session with this request.
 
 ```text
-Use software-factory to resume from the attached checkpoint. Compare
+Use itachi-mode to resume from the attached checkpoint. Compare
 the branch, patch and untracked hashes with the checkpoint. Rerun each affected
 check, and tell me what changed before starting the next open task.
 ```

@@ -16,8 +16,8 @@ class ValidationTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.folder = Path(tmp.name) / "software-factory"
-        shutil.copytree(ROOT / "skills/software-factory", self.folder)
+        self.folder = Path(tmp.name) / "itachi-mode"
+        shutil.copytree(ROOT / "skills/itachi-mode", self.folder)
         self.path = self.folder / "SKILL.md"
         validate_skill(self.folder)
 

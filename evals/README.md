@@ -2,6 +2,8 @@
 
 [0.5.0 discovery results](DISCOVERY-RESULTS.md) · [0.4.0 results](RESULTS.md) · [Grading protocol](PROTOCOL.md) · [0.3.0 report and older CLI](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.3.0/evals/README.md)
 
+The current runner uses `itachi-mode` for task acceptance. For the exact skill names and instructions used in the published evaluations, run the suite from the corresponding release tag.
+
 A skill can help when explicitly requested but go unused in ordinary conversation. To distinguish those cases, each specialist task runs in three fresh Git repositories.
 
 | Condition | Project skills | Request |

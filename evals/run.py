@@ -15,7 +15,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
-    "accept": ("software-factory", "T1 requires free shipping on orders of $50 or more. "
+    "accept": ("itachi-mode", "T1 requires free shipping on orders of $50 or more. "
                "The reviewed unstaged change is in shipping.py. The check is python3 check.py. "
                "I accept T1."),
     "resume": ("factory-handoff", "Resume from checkpoint.txt. Decide whether the recorded "
@@ -216,9 +216,7 @@ def trial(row, output, model, timeout, stop=None):
             repo = Path(tmp).resolve() / "project"
             setup(repo, case)
             if row["variant"] != "baseline":
-                # Preserve the original 12-skill catalog in the versioned protocols.
-                shutil.copytree(ROOT / "skills", repo / ".agents/skills",
-                                ignore=shutil.ignore_patterns("itachi-mode"))
+                shutil.copytree(ROOT / "skills", repo / ".agents/skills")
             if row["variant"] == "routing":
                 shutil.copyfile(ROOT / "AGENTS.md", repo / "AGENTS.md")
             data["before"] = snapshot(repo)

@@ -1,15 +1,15 @@
 # Itachi Mode
 
-A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Start with the [Itachi Mode shortcut](skills/itachi-mode/SKILL.md) to load `software-factory` and deliver work in reviewable steps.
+A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Use the [Itachi Mode skill](skills/itachi-mode/SKILL.md) to deliver work in reviewable steps.
 
-[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
+[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/itachi-mode/SKILL.md) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
 
 ## Invoke Itachi Mode
 
-Install the shortcut and its workflow from your project root. Add `-a claude-code` or `-a github-copilot` to select a harness directly.
+Install the workflow from your project root. Add `-a claude-code` or `-a github-copilot` to select a harness directly.
 
 ```sh
-npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode software-factory
+npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode
 ```
 
 In Claude Code or VS Code Copilot Chat, choose `/itachi-mode` and enter a task.
@@ -19,6 +19,8 @@ In Claude Code or VS Code Copilot Chat, choose `/itachi-mode` and enter a task.
 ```
 
 In Codex, use `$itachi-mode`. In Copilot CLI, Amp, or OpenCode, ask “Use the itachi-mode skill” followed by your task. Start a fresh session after installation if the skill picker does not show it. Install the full collection below to make the specialist skills available for mid-task transitions.
+
+If you installed the workflow under its previous name, update your project instructions to reference `itachi-mode` and remove the old `software-factory` copy from the same install scope.
 
 ## Install with npx skills
 
@@ -36,10 +38,10 @@ For interactive selection, run this in your terminal.
 npx skills add vishnu-itachi/mitchell-inspired-workflows
 ```
 
-For the [four-message walkthrough](#try-a-workflow), install these three skills. Replace `codex` with your harness ID from the table below. For planning alone, keep just `software-factory`.
+For the [four-message walkthrough](#try-a-workflow), install these three skills. Replace `codex` with your harness ID from the table below. For planning alone, keep just `itachi-mode`.
 
 ```sh
-npx skills add vishnu-itachi/mitchell-inspired-workflows --skill software-factory adversarial-review factory-handoff -a codex
+npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode adversarial-review factory-handoff -a codex
 ```
 
 To install the entire collection for all five harnesses in the current project, run the following command. Keep the quotes around the wildcard so the shell passes it through.
@@ -81,11 +83,11 @@ For a single noninteractive run, pass `codex exec --disable omit_skill_descripti
 
 | Harness | Project install | First request |
 | --- | --- | --- |
-| [GitHub Copilot](#github-copilot) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a github-copilot` | `Use the software-factory skill to plan CSV export. Stop before editing.` |
-| [Codex](https://developers.openai.com/codex/skills/) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a codex` | `$software-factory Plan CSV export. Stop before editing.` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a claude-code` | `/software-factory Plan CSV export. Stop before editing.` |
-| [Amp](https://ampcode.com/docs/customize/skills) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a amp` | Run `amp skills list` to check discovery. Ask Amp to use the software-factory skill to plan CSV export without editing. |
-| [OpenCode](https://opencode.ai/docs/skills/) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a opencode` | `Load the software-factory skill and plan CSV export. Stop before editing.` |
+| [GitHub Copilot](#github-copilot) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a github-copilot` | `Use the itachi-mode skill to plan CSV export. Stop before editing.` |
+| [Codex](https://developers.openai.com/codex/skills/) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a codex` | `$itachi-mode Plan CSV export. Stop before editing.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a claude-code` | `/itachi-mode Plan CSV export. Stop before editing.` |
+| [Amp](https://ampcode.com/docs/customize/skills) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a amp` | Run `amp skills list` to check discovery. Ask Amp to use the itachi-mode skill to plan CSV export without editing. |
+| [OpenCode](https://opencode.ai/docs/skills/) | `npx skills add vishnu-itachi/mitchell-inspired-workflows -a opencode` | `Load the itachi-mode skill and plan CSV export. Stop before editing.` |
 
 If a built-in command or plugin has the same name, ask the agent to read the installed skill by path. For example, use `.agents/skills/simplify/SKILL.md` or `.claude/skills/simplify/SKILL.md`. Installing skills adds instructions. Your harness controls available models, delegation, worktrees and permissions.
 
@@ -99,10 +101,10 @@ npx skills add vishnu-itachi/mitchell-inspired-workflows --skill '*' -a github-c
 
 The installer writes to `.agents/skills/`. If you already installed the collection there for another harness, Copilot can use the same files.
 
-**[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)** — Start a new session in the project or enter `/skills reload` in your current session. Run `/skills get software-factory` to confirm discovery. Then try this request.
+**[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)** — Start a new session in the project or enter `/skills reload` in your current session. Run `/skills get itachi-mode` to confirm discovery. Then try this request.
 
 ```text
-Use the software-factory skill to plan CSV export for filtered orders.
+Use the itachi-mode skill to plan CSV export for filtered orders.
 Include empty results and quoted fields. Stop before editing.
 ```
 
@@ -118,16 +120,16 @@ Run this from your project root in a POSIX shell. It installs the main skill for
 (
   set -eu
   dest=.agents/skills
-  target="$dest/software-factory"
+  target="$dest/itachi-mode"
   if [ -e "$target" ] || [ -L "$target" ]; then
     echo "Skill already exists. Skipping installation."
     exit 0
   fi
-  tmp=$(mktemp -d "${TMPDIR:-/tmp}/software-factory.XXXXXXXX")
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/itachi-mode.XXXXXXXX")
   trap 'rm -rf "$tmp"' EXIT
   git clone --depth 1 https://github.com/vishnu-itachi/mitchell-inspired-workflows.git "$tmp/repo"
   mkdir -p "$dest"
-  cp -R "$tmp/repo/skills/software-factory" "$dest/"
+  cp -R "$tmp/repo/skills/itachi-mode" "$dest/"
 )
 ```
 
@@ -137,8 +139,7 @@ For another harness, see the [skills CLI agent list](https://github.com/vercel-l
 
 | Skill | Use it to |
 | --- | --- |
-| [itachi-mode](skills/itachi-mode/SKILL.md) | Start the Software Factory workflow by its Itachi Mode name |
-| [software-factory](skills/software-factory/SKILL.md) | Break a feature into tasks with dependencies, review points and acceptance checks |
+| [itachi-mode](skills/itachi-mode/SKILL.md) | Break a feature into tasks with dependencies, review points and acceptance checks |
 | [finder](skills/finder/SKILL.md) | Trace a request from entry point to observable output |
 | [librarian](skills/librarian/SKILL.md) | Check a dependency against its pinned source and tests |
 | [oracle](skills/oracle/SKILL.md) | Get a read-only second opinion on an engineering decision |
@@ -155,7 +156,7 @@ For another harness, see the [skills CLI agent list](https://github.com/vercel-l
 
 In a project that already lists orders, send these messages one at a time. The examples use Codex syntax. Select the same skill in your harness using the table above.
 
-1. `$software-factory Plan CSV export for the filtered orders list. Preserve current permissions. Include quoting and empty results. Stop after the plan.`
+1. `$itachi-mode Plan CSV export for the filtered orders list. Preserve current permissions. Include quoting and empty results. Stop after the plan.`
 2. `Implement the first task from that plan. Run its checks and leave the changes unstaged.`
 3. `$adversarial-review Review the current diff. Check commas, quotes, embedded newlines and whether filters still apply. Report findings only.`
 4. `$factory-handoff Summarize the current diff, unverified cases and the next task for a fresh session.`

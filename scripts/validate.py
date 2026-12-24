@@ -23,7 +23,7 @@ def validate_skill(folder):
     prose = [line for line in body.splitlines() if line.strip() and not line.lstrip().startswith("#")]
     require(prose, f"{skill}: heading without instructions")
     # Guard a reviewed sentence against accidental deletion. Live trials test behavior.
-    if folder.name == "software-factory":
+    if folder.name == "itachi-mode":
         rule = "Task acceptance alone does not authorize staging, committing, pushing or deploying."
         require(rule in " ".join(body.split()), f"{skill}: missing approval boundary")
     meta = yaml.safe_load(parts[1])
@@ -59,7 +59,7 @@ def main():
     parser.add_argument("--external", action="store_true", help="also check HTTPS links with curl")
     args = parser.parse_args()
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
-    require(len(skills) == 13, "Expected 12 workflow skills and the Itachi Mode shortcut")
+    require(len(skills) == 12, "Expected 12 workflow skills")
     readme = (ROOT / "README.md").read_text()
     for folder in skills:
         validate_skill(folder)

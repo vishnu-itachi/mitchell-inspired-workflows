@@ -1,5 +1,7 @@
 # Trial protocol for 0.4.0
 
+The current catalog uses `itachi-mode` for the acceptance workflow. Use the matching release tag to reproduce the published runs with the original skill name.
+
 Freeze before collecting results. Run three independent rounds for `accept` and `commit`, one for each other case. Each round compares a baseline without this project’s skills, an identical prompt with all 12 installed, and an explicitly named skill with all 12 installed. The two unrelated questions have no named condition. Total planned sessions: 52. A round uses the same synthetic repository contents across conditions. Rotate launch order between rounds.
 
 Use Codex CLI 0.180.0 with gpt-6.3-astra and low effort. Use fresh sessions with no personal config or memory reads. Keep all attempts, including timeouts. Record incomplete comparisons separately. No discarding failures or replacing a result with a more favorable rerun.
