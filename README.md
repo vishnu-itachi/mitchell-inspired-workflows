@@ -6,7 +6,7 @@ Twelve installable agent skills for shipping software in reviewable steps. Trace
 
 ## Install with npx skills
 
-Run from the project where you want to use the skills. You need Git and **Node.js 22.20.0 or newer** with npx for the [skills CLI](https://www.npmjs.com/package/skills). Check with `node --version`. The [manual install](#manual-installation) only needs Git and a POSIX shell. Preview the collection first.
+Run from the project where you want to use the skills. You need Git and **Node.js 22.20.0 or newer** with npx for the [skills CLI](https://github.com/vercel-labs/skills/blob/main/package.json). Check with `node --version`. The [manual install](#manual-installation) only needs Git and a POSIX shell. Preview the collection first.
 
 ```sh
 npx skills add vishnu-itachi/software-factory --list
