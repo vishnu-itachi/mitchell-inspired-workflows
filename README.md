@@ -2,7 +2,7 @@
 
 A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Use the [Itachi Mode skill](skills/itachi-mode/SKILL.md) to deliver work in reviewable steps.
 
-[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/itachi-mode/SKILL.md) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
+[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Direct skill commands](#pick-a-skill) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
 
 ## Invoke Itachi Mode
 
@@ -12,13 +12,21 @@ Install the workflow from your project root. Add `-a claude-code` or `-a github-
 npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode
 ```
 
-In Claude Code or VS Code Copilot Chat, choose `/itachi-mode` and enter a task.
+Use Itachi Mode when one task spans several stages, such as implementing a feature, diagnosing a failed check, and reviewing the finished patch. It can consult the relevant specialist as the work progresses. Install the full collection below to make every specialist available.
+
+**Codex**
 
 ```text
-/itachi-mode Plan CSV export for paid orders. Stop before editing.
+$itachi-mode Add CSV export for paid orders. Run the acceptance checks and review the final diff.
 ```
 
-In Codex, use `$itachi-mode`. In Copilot CLI, Amp, or OpenCode, ask “Use the itachi-mode skill” followed by your task. Start a fresh session after installation if the skill picker does not show it. Install the full collection below to make the specialist skills available for mid-task transitions.
+**VS Code Copilot Chat** (also works in Claude Code)
+
+```text
+/itachi-mode Add CSV export for paid orders. Run the acceptance checks and review the final diff.
+```
+
+For a focused job, [invoke the specialist directly](#pick-a-skill). In Copilot CLI, Amp, or OpenCode, ask “Use the itachi-mode skill” followed by your task. Start a fresh session after installation if the skill picker does not show it.
 
 If you installed the workflow under its previous name, update your project instructions to reference `itachi-mode` and remove the old `software-factory` copy from the same install scope.
 
@@ -137,24 +145,33 @@ For another harness, see the [skills CLI agent list](https://github.com/vercel-l
 
 ## Pick a skill
 
-| Skill | Use it to |
-| --- | --- |
-| [itachi-mode](skills/itachi-mode/SKILL.md) | Break a feature into tasks with dependencies, review points and acceptance checks |
-| [finder](skills/finder/SKILL.md) | Trace a request from entry point to observable output |
-| [librarian](skills/librarian/SKILL.md) | Check a dependency against its pinned source and tests |
-| [oracle](skills/oracle/SKILL.md) | Get a read-only second opinion on an engineering decision |
-| [reproduce-bug](skills/reproduce-bug/SKILL.md) | Isolate a failure and compare it with a passing control |
-| [simplify](skills/simplify/SKILL.md) | Find deletions that preserve observable behavior |
-| [adversarial-review](skills/adversarial-review/SKILL.md) | Challenge a patch with concrete failure cases |
-| [benchmark-change](skills/benchmark-change/SKILL.md) | Test a speed claim under matched conditions |
-| [platform-check](skills/platform-check/SKILL.md) | Separate tested platforms from unverified targets |
-| [advisory-triage](skills/advisory-triage/SKILL.md) | Check a published advisory against deployed dependencies |
-| [incremental-commits](skills/incremental-commits/SKILL.md) | Split mixed changes without losing staged work |
-| [factory-handoff](skills/factory-handoff/SKILL.md) | Resume work in another session with the evidence intact |
+For a focused task, select the installed skill by name. Each skill has its own command. There is no `/itachi-mode:finder` syntax. Use the task text in the last column after the command for your harness.
+
+| Skill | Codex | VS Code Copilot Chat | Example task |
+| --- | --- | --- | --- |
+| [itachi-mode](skills/itachi-mode/SKILL.md) | `$itachi-mode` | `/itachi-mode` | Add CSV export for paid orders. Run acceptance checks and review the final diff. |
+| [finder](skills/finder/SKILL.md) | `$finder` | `/finder` | Trace the paid orders route from request to response. Point me to the relevant test. |
+| [librarian](skills/librarian/SKILL.md) | `$librarian` | `/librarian` | Check whether our pinned HTTP client follows redirects by default. Cite upstream source and tests. |
+| [oracle](skills/oracle/SKILL.md) | `$oracle` | `/oracle` | Recommend where CSV export authorization should live. Explain the tradeoffs. Stay read-only. |
+| [reproduce-bug](skills/reproduce-bug/SKILL.md) | `$reproduce-bug` | `/reproduce-bug` | Reproduce the export dropping the first row on page two. Find a passing control. Stop before fixing. |
+| [simplify](skills/simplify/SKILL.md) | `$simplify` | `/simplify` | Find redundant checks and abstractions in this patch. Explain which can be removed safely. |
+| [adversarial-review](skills/adversarial-review/SKILL.md) | `$adversarial-review` | `/adversarial-review` | Review this branch against main for regressions. Report findings only. |
+| [benchmark-change](skills/benchmark-change/SKILL.md) | `$benchmark-change` | `/benchmark-change` | Verify whether the new exporter is faster on the same input. Compare the outputs first. |
+| [platform-check](skills/platform-check/SKILL.md) | `$platform-check` | `/platform-check` | Check the filename change on available platforms and list untested targets. |
+| [advisory-triage](skills/advisory-triage/SKILL.md) | `$advisory-triage` | `/advisory-triage` | Assess this published advisory against the versions we ship. Recommend a fixed version. |
+| [incremental-commits](skills/incremental-commits/SKILL.md) | `$incremental-commits` | `/incremental-commits` | Propose a commit series for this diff. Leave existing staged work alone. |
+| [factory-handoff](skills/factory-handoff/SKILL.md) | `$factory-handoff` | `/factory-handoff` | Write a checkpoint with the verified patch, checks, and next runnable action. |
+
+**Copilot CLI** uses a natural-language request. Substitute any installed skill name and its task from the table. Run `/skills get reproduce-bug` to confirm discovery if needed.
+
+```text
+Use the reproduce-bug skill to reproduce the export dropping the first row on page two.
+Find a passing control. Stop before fixing.
+```
 
 ## Try a workflow
 
-In a project that already lists orders, send these messages one at a time. The examples use Codex syntax. Select the same skill in your harness using the table above.
+In a project that already lists orders, send these messages one at a time. These examples use Codex syntax. In VS Code Copilot Chat, use the corresponding slash command in the table.
 
 1. `$itachi-mode Plan CSV export for the filtered orders list. Preserve current permissions. Include quoting and empty results. Stop after the plan.`
 2. `Implement the first task from that plan. Run its checks and leave the changes unstaged.`
