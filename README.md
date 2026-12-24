@@ -44,7 +44,7 @@ Install the skills in your project, then copy the relevant rules from [AGENTS.md
 | --- | --- |
 | Codex | Project-root `AGENTS.md`. [Project instructions](https://developers.openai.com/codex/guides/agents-md) |
 | Claude Code | Use `AGENTS.md` where supported and selected. If your project uses `CLAUDE.md`, add the rules there or import them with `@AGENTS.md`. [Project memory and precedence](https://code.claude.com/docs/en/memory#agentsmd) |
-| GitHub Copilot | Use project-root `AGENTS.md` for CLI and supported VS Code agent sessions. In the CLI, use `/instructions` to confirm it loaded. [Copilot CLI instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) · [VS Code instructions](https://code.visualstudio.com/docs/agents/customization/custom-instructions) |
+| GitHub Copilot | Use project-root `AGENTS.md` for CLI and supported VS Code agent sessions. In the CLI, use `/instructions` to confirm it loaded. [Copilot CLI instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) · [VS Code instructions](https://code.visualstudio.com/docs/agent-customization/custom-instructions) |
 | Amp | Project-root `AGENTS.md`. Reload configuration in an existing thread. [Amp instructions](https://ampcode.com/docs/customize/agents-md) |
 | OpenCode | Project-root `AGENTS.md`. [OpenCode rules](https://opencode.ai/docs/rules/) |
 
