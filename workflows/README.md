@@ -67,10 +67,11 @@ cases and a local experiment I could run to verify your explanation.
 Read skills/finder/SKILL.md in this clone and follow its instructions.
 Trace the README’s Copilot example to the actual skill.
 Show where its name, discovery description and plan-only behavior
-are defined. Which file would I edit to change the review workflow?
+are defined. Where would I change what happens after I accept a task?
+Where would I change how a reviewer investigates a regression?
 ```
 
-You should land in [the main SKILL.md](../skills/software-factory/SKILL.md). Its frontmatter handles discovery and its body describes the review process. The [OpenAI metadata](../skills/software-factory/agents/openai.yaml) supplies the display name and example invocation.
+You should land in [the main SKILL.md](../skills/software-factory/SKILL.md). Its frontmatter handles discovery. Its **Close the loop** section governs task acceptance and when to request another review. The [adversarial-review skill](../skills/adversarial-review/SKILL.md) explains how to investigate regressions and report evidence. The [OpenAI metadata](../skills/software-factory/agents/openai.yaml) supplies the display name and example invocation.
 
 ## Clarify the problem
 

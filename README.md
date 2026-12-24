@@ -6,7 +6,7 @@ Twelve installable agent skills for shipping software in reviewable steps. Trace
 
 ## Install with npx skills
 
-Run from the project where you want to use the skills. You need Git and Node.js with npx. Preview the collection first.
+Run from the project where you want to use the skills. You need Git and **Node.js 22.20.0 or newer** with npx for the [skills CLI](https://www.npmjs.com/package/skills). Check with `node --version`. The [manual install](#manual-installation) only needs Git and a POSIX shell. Preview the collection first.
 
 ```sh
 npx skills add vishnu-itachi/software-factory --list
@@ -69,17 +69,23 @@ If the skill is missing, run `npx skills list -a github-copilot` from the projec
 
 ### Manual installation
 
-From your project root, copy a skill directory into the discovery path for your harness. This example installs the main skill for Codex, GitHub Copilot, Amp or OpenCode. For Claude Code set `dest=.claude/skills` instead. Skip the copy if the destination already exists.
+Run this from your project root in a POSIX shell. It installs the main skill for Codex, GitHub Copilot, Amp or OpenCode. For Claude Code change `dest` to `.claude/skills`. Each run uses a fresh temporary checkout, cleans it up on exit and skips an existing skill.
 
 ```sh
-dest=.agents/skills
-if [ -e "$dest/software-factory" ] || [ -L "$dest/software-factory" ]; then
-  echo "Skill already exists. Skipping installation."
-else
-  git clone https://github.com/vishnu-itachi/software-factory.git ../software-factory-skills &&
-    mkdir -p "$dest" &&
-    cp -R ../software-factory-skills/skills/software-factory "$dest/"
-fi
+(
+  set -eu
+  dest=.agents/skills
+  target="$dest/software-factory"
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    echo "Skill already exists. Skipping installation."
+    exit 0
+  fi
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/software-factory.XXXXXXXX")
+  trap 'rm -rf "$tmp"' EXIT
+  git clone --depth 1 https://github.com/vishnu-itachi/software-factory.git "$tmp/repo"
+  mkdir -p "$dest"
+  cp -R "$tmp/repo/skills/software-factory" "$dest/"
+)
 ```
 
 For another harness, see the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) or paste the body of a linked skill directly into the conversation.
@@ -117,3 +123,11 @@ If you also installed `reproduce-bug`, try `$reproduce-bug Investigate duplicate
 The skill files contain complete, independently written instructions. The [prompt collection](PROMPTS.md) separates six video notes, 18 engineering prompts, adaptations of 22 Ghostty sessions and three agent roles. It marks cropped passages and unsuccessful experiments. The original conversations and Amp plugin instructions are linked beside the relevant entries.
 
 Inspired by [Mitchell Hashimoto’s interview](https://youtu.be/sz_d8Lw6_Sk?t=210), [his Ghostty walkthrough](https://mitchellh.com/writing/non-trivial-vibing) and [Amp’s agent roles](https://ampcode.com/docs/models-and-subagents). This independent project does not include Hashimoto’s private notes or install Amp plugins.
+
+## Validation
+
+Pushes to `main` and pull requests check skill metadata, the prompt catalog, local links and installation in a disposable project. A weekly run also checks external links. To run the local checks from the repository root with Python 3.10+ and PyYAML installed, use `python3 scripts/validate.py`. Add `--external` for the network checks.
+
+## License
+
+[MIT](LICENSE) covers the original skills, templates and documentation in this repository. Quoted material and linked third-party sources retain their own terms.

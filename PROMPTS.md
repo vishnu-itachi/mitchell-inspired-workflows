@@ -8,6 +8,17 @@
 
 The first six entries summarize the video. Copy the later text blocks as chat messages. Replace bracketed fields with your own values and use real file paths for `@[file]`. The entry numbers are for navigation. Only installed skills can be invoked by skill name. Where an example mentions Oracle, you can ask for a read-only second opinion with the `oracle` skill.
 
+**How to read the labels**
+
+| Label | What the prompt asks for |
+| --- | --- |
+| **Plan only** | Propose steps in chat and stop before editing. |
+| **Read only** | Inspect evidence and return an answer without changing project files. |
+| **Verification** | Run checks or measurements. These may produce temporary artifacts. |
+| **Implementation** | Create or edit files, or launch work in a separate workspace. |
+
+The labels describe intent. Your harness controls permissions. For a plan without edits, use the [planning example](workflows/README.md#1-ask-for-a-plan). Prompt 01 requests delivery, including a written task list.
+
 ## On screen at 3:30
 
 Three panels from “Goated Prompts”. These are condensed paraphrases. The short quotes preserve visible wording. The two cutoffs are marked.
@@ -54,9 +65,11 @@ Original prompts based on the screenshots and spoken workflow. Replace bracketed
 
 ### 01 · Coordinate a feature
 
+**Implementation**
+
 ~~~text
 Deliver [goal] in [repo]. Read project instructions and inspect the affected
-code. Write a short plan in tasks.md with stable IDs T1, T2, etc. Give each
+code. Record the delivery plan in tasks.md using IDs T1, T2, etc. Give each
 task one reviewable outcome, dependencies, files it owns, a test and a
 completion condition.
 Delegate only when authorized and supported. Use isolated worktrees for
@@ -74,6 +87,8 @@ instructions.
 
 ### 02 · Split a large diff
 
+**Plan only**
+
 ~~~text
 Propose an ordered commit series for [diff]. For each commit list the
 behavior it changes, the hunks that belong together and the check that
@@ -86,11 +101,14 @@ index untouched.
 
 ### 03 · Dispatch handoffs
 
+**Implementation**
+
 ~~~text
 Read [plan]. Identify tasks ready now and check for shared files, ports,
 generated outputs or databases. For each independent task, prepare a handoff
 with its ID, base revision, allowed files, exclusions, acceptance test and
-expected report. Use separate worktrees when possible. If Rex is available,
+expected report. Dispatch only when authorized. Use separate worktrees
+when possible. If Rex is available,
 use one tab per task with a diff beside it. Keep work uncommitted. Report
 actual launches separately from proposed ones.
 ~~~
@@ -98,6 +116,8 @@ actual launches separately from proposed ones.
 [Clip at 3:30](https://youtu.be/sz_d8Lw6_Sk?t=210)
 
 ### 04 · Build a review inbox
+
+**Read only**
 
 ~~~text
 Collect [worker reports] and verify them against the diffs. Return one row
@@ -110,17 +130,22 @@ a command to inspect each diff. Highlight any decision I need to make.
 
 ### 05 · Simplify the patch
 
+**Read only**
+
 ~~~text
 Review [diff] for code we can remove. For every redundant guard, identify
 the invariant that makes it safe to delete. Inline one-use abstractions only
 where clarity improves. For overlapping tests, name the remaining test that
 catches the same failure. Preserve observable behavior and public contracts.
-Show the smallest justified patch, or say no change is warranted.
+Show the smallest justified patch in chat without applying it, or say no
+change is warranted.
 ~~~
 
 [Clip at 3:30](https://youtu.be/sz_d8Lw6_Sk?t=210)
 
 ### 06 · Challenge an approved PR
+
+**Read only**
 
 ~~~text
 Review [PR] independently against [requirements]. Trace the changed behavior
@@ -135,6 +160,8 @@ remains untested.
 
 ### 07 · Write a commit message
 
+**Read only**
+
 ~~~text
 Read [diff] and [handoff]. Draft a short imperative title and a body
 explaining why the change matters and what changed. Use plain language.
@@ -146,6 +173,8 @@ benchmark, commit or push.
 [Clip at 3:30](https://youtu.be/sz_d8Lw6_Sk?t=210)
 
 ### 08 · Reproduce a bug independently
+
+**Implementation**
 
 ~~~text
 Treat [bug report] as observations plus hypotheses. Derive expected behavior
@@ -161,6 +190,8 @@ missing condition and the next discriminating check.
 
 ### 09 · Triage a received advisory
 
+**Read only**
+
 ~~~text
 Privately summarize [existing advisory] against [component inventory].
 Identify affected versions, exposure conditions, documented impact, fixes
@@ -174,6 +205,8 @@ Draft a private decision memo. Do not publish or file anything.
 
 ### 10 · Verify across systems
 
+**Verification**
+
 ~~~text
 Use the project’s supported platform list to build a test matrix for
 [change]. Choose the smallest relevant check per OS and architecture. Run
@@ -186,9 +219,12 @@ divergent results, isolate one environment difference at a time.
 
 ### 11 · Check a speed claim
 
+**Verification**
+
 ~~~text
 Test [claim] on a quiet machine. Compare [base] and [candidate] with
-identical build settings, input and hardware. Warm up, alternate run order
+identical build settings, input and hardware. Check equivalent outputs
+first. Stop if they differ. Warm up, alternate run order
 and collect repeated measurements. Report raw samples, median, variability
 and output equivalence. If noise can explain the difference, say the result
 is inconclusive.
@@ -202,16 +238,20 @@ These are original adaptations. Each source link leads to the underlying example
 
 ### 12 · Plan a UI in isolation
 
+**Plan only**
+
 ~~~text
 Plan only the UI for [feature]. Inspect nearby components, identify the
 visible states and propose the smallest preview using fake data. Explain
 where state belongs and how I can inspect each state. Leave backend
-integration and implementation for later. Save the agreed plan in spec.md.
+integration and implementation for later. Return the plan in chat only.
 ~~~
 
 [Hashimoto · Ghostty feature and linked coding sessions](https://mitchellh.com/writing/non-trivial-vibing)
 
 ### 13 · Correct misplaced responsibilities
+
+**Implementation**
 
 ~~~text
 Inspect [component]. List decisions that belong to the view, its model and
@@ -224,6 +264,8 @@ the UI and verify it with two simultaneous windows or sessions.
 
 ### 14 · Document the design
 
+**Implementation**
+
 ~~~text
 Read [implementation] and its callers. Document the public contract, state
 transitions and one surprising constraint where the next maintainer will
@@ -234,6 +276,8 @@ Remove comments that only repeat syntax.
 [Hashimoto · Ghostty feature and linked coding sessions](https://mitchellh.com/writing/non-trivial-vibing)
 
 ### 15 · Prevent a recurring agent mistake
+
+**Implementation**
 
 ~~~text
 Review [failed session]. Find the first wrong assumption and the cheapest
@@ -247,6 +291,8 @@ the original mistake.
 
 ### 16 · Leave a resumable checkpoint
 
+**Read only**
+
 ~~~text
 Read [spec] and [progress file]. Compare them with the current branch,
 revision and working tree. Return a checkpoint in chat with changed files,
@@ -259,6 +305,8 @@ unchanged and stop before starting the next milestone.
 
 ### 17 · Implement one assigned task
 
+**Implementation**
+
 ~~~text
 Own [task ID] within [allowed files]. Read the acceptance criteria and
 adjacent tests. Identify any ambiguity that changes behavior. Implement the
@@ -270,6 +318,8 @@ dependency that blocked completion.
 [Superpowers · Implementer prompt](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/implementer-prompt.md)
 
 ### 18 · Audit requirements independently
+
+**Read only**
 
 ~~~text
 Use [spec] and [diff]. Before reading the implementation summary, map each
@@ -286,6 +336,8 @@ Adaptations of the opening requests and selected follow-ups, in the order Hashim
 
 ### A01 · Oracle planning
 
+**Plan only**
+
 ~~~text
 Plan only the UI for [feature]. Read [protocol] and map every required state
 to a view and user action. Show how it fits in [location]. Consult the
@@ -297,6 +349,8 @@ editing files.
 
 ### A02 · Presentation logic
 
+**Implementation**
+
 ~~~text
 Move [color, label and badge helpers] from @[view] to @[view model]. Rename
 them for reuse across views. Check that existing callers render the same
@@ -306,6 +360,8 @@ result.
 [Hashimoto’s original Amp thread 02](https://ampcode.com/threads/T-cad10729-a348-4dc6-9297-e1130a12f5da)
 
 ### A03 · Component docs
+
+**Implementation**
 
 ~~~text
 Update the documentation for @[component]. Describe when it appears, what
@@ -317,6 +373,8 @@ against the implementation.
 
 ### A04 · Shared state
 
+**Implementation**
+
 ~~~text
 Move ownership of [state] from each window to [application owner]. Have all
 windows observe it. Check that opening a second window shares the current
@@ -327,6 +385,8 @@ state.
 
 ### A05 · Failed attempt 1 · Symptom
 
+**Implementation**
+
 ~~~text
 With [native tabs] enabled, [accessory] disappears. Reproduce the problem
 and keep the accessory visible in the title bar when tabs are active.
@@ -335,6 +395,8 @@ and keep the accessory visible in the title bar when tabs are active.
 [Hashimoto’s original Amp thread 05](https://ampcode.com/threads/T-5b64618e-3884-4bf9-87cb-e041f755279f)
 
 ### A06 · Failed attempt 2 · Constraints
+
+**Implementation**
 
 ~~~text
 In @[tab layout], test whether ending the tab strip at the accessory’s
@@ -346,6 +408,8 @@ keeping this change.
 
 ### A07 · Failed attempt 3 · Placement
 
+**Implementation**
+
 ~~~text
 Try mounting [tab strip] at the top of the title bar instead of the bottom.
 Check whether both controls remain visible. Revert only your experiment if
@@ -355,6 +419,8 @@ it fails.
 [Hashimoto’s original Amp thread 07](https://ampcode.com/threads/T-2b5aecbe-7a48-4a4e-b5ad-c355b751042b)
 
 ### A08 · Failed attempt 4 · Competing layouts
+
+**Implementation**
 
 ~~~text
 Compare the right-side layout rules in @[window subclass] and @[base
@@ -366,6 +432,8 @@ it. Report which constraint wins.
 
 ### A09 · Alternative design · Overlay
 
+**Implementation**
+
 ~~~text
 Add a bottom overlay to @[content view] for [notification]. Preserve the
 original click actions. It must sit above the content without resizing it.
@@ -375,6 +443,8 @@ Verify the content dimensions before and after.
 [Hashimoto’s original Amp thread 09](https://ampcode.com/threads/T-69675325-c5e3-497a-b692-0176744069e9)
 
 ### A10 · Complete a scaffold
+
+**Implementation**
 
 ~~~text
 Fill the TODOs in @[driver]. Follow the existing function signatures and
@@ -386,6 +456,8 @@ requirement before changing the interface.
 
 ### A11 · Finish a state migration
 
+**Implementation**
+
 ~~~text
 Make @[view model] use only [new state type]. Remove the superseded
 representation, give the replacement its final name and update every
@@ -395,6 +467,8 @@ consumer. Build to detect stale references.
 [Hashimoto’s original Amp thread 11](https://ampcode.com/threads/T-29c43cfa-5b00-420d-9490-ce16cea29103)
 
 ### A12 · Retire obsolete actions
+
+**Implementation**
 
 ~~~text
 Check whether [new callbacks] now cover every use of [old action type]. Map
@@ -406,6 +480,8 @@ depends on it.
 
 ### A13 · Build repair with immutable state
 
+**Implementation**
+
 ~~~text
 Run the build and fix the first underlying error. Preserve immutable fields.
 When a value must change, construct a replacement containing the new value
@@ -416,6 +492,8 @@ and all unchanged fields. Rebuild and report the result.
 
 ### A14 · Typed views
 
+**Implementation**
+
 ~~~text
 Extract each case in @[parent view] into a file-private view. Pass only that
 case’s typed payload. Keep the parent responsible for choosing the view.
@@ -425,6 +503,8 @@ case’s typed payload. Keep the parent responsible for choosing the view.
 
 ### A15 · Optional values
 
+**Implementation**
+
 ~~~text
 Replace the empty-string sentinel in [property] with an optional. Update all
 consumers so absent data omits the corresponding UI and its spacing.
@@ -433,6 +513,8 @@ consumers so absent data omits the corresponding UI and its spacing.
 [Hashimoto’s original Amp thread 15](https://ampcode.com/threads/T-0477a9aa-e1ff-4df0-bf16-eed5131b6c14)
 
 ### A16 · Scenario simulator
+
+**Implementation**
 
 ~~~text
 Move demo behavior from @[app entry point] into a separate simulator. Add
@@ -444,6 +526,8 @@ error. Give me a way to trigger each without a live service.
 
 ### A17 · Dismiss an empty result
 
+**Implementation**
+
 ~~~text
 When [no results] is active, clicking the status badge should dismiss it
 directly. Verify that other states still open their normal detail views.
@@ -453,6 +537,8 @@ directly. Verify that other states still open their normal detail views.
 
 ### A18 · Recover from errors
 
+**Implementation**
+
 ~~~text
 When the user acknowledges [error], return the model to idle and hide the
 indicator. Check that a later operation can still display another error.
@@ -461,6 +547,8 @@ indicator. Check that a later operation can still display another error.
 [Hashimoto’s original Amp thread 18](https://ampcode.com/threads/T-e5a5cd11-c024-4562-8afc-8d1574b32a87)
 
 ### A19 · Permission copy
+
+**Implementation**
 
 ~~~text
 Make [permission request] easier to notice. Use a short label that names the
@@ -472,6 +560,8 @@ color.
 
 ### A20 · Adapt an upstream controller
 
+**Implementation**
+
 ~~~text
 Study [upstream controller URL]. Map its initialization, ownership and
 delegation to our [custom types]. Implement the equivalent integration and
@@ -482,6 +572,8 @@ verify that initialization occurs once.
 
 ### A21 · Optional metadata
 
+**Implementation**
+
 ~~~text
 Check [API reference] for useful optional metadata, including [size]. Show
 each field only when meaningful. Format it for users and test missing
@@ -491,6 +583,8 @@ values.
 [Hashimoto’s original Amp thread 21](https://ampcode.com/threads/T-fce4f9e0-7bb4-4930-b2b1-34fd600bc242)
 
 ### A22 · Oracle final review
+
+**Read only**
 
 ~~~text
 Review @[feature directory] without editing. Consult the Oracle for
@@ -506,6 +600,8 @@ My templates for three Amp roles. The source links open Amp’s own plugin code.
 
 ### Oracle
 
+**Read only**
+
 ~~~text
 Review [decision] using [files], [constraints] and [candidate approaches].
 Work read-only. Recommend the simplest viable approach, identify the
@@ -516,6 +612,8 @@ strongest objection and say what evidence would change your recommendation.
 
 ### Finder
 
+**Read only**
+
 ~~~text
 Find where [behavior] enters this workspace, where it changes state and
 which tests exercise it. Return a short call path with file and line
@@ -525,6 +623,8 @@ references. Flag any missing link. Do not edit.
 [Amp’s original Finder instructions · see const instructions](https://ampcode.com/@amp/plugins/finder.ts)
 
 ### Librarian
+
+**Read only**
 
 ~~~text
 Research [dependency] at [version] in its upstream repository. Trace [API
