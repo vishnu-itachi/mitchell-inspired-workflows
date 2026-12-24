@@ -1,6 +1,6 @@
-# Mitchell-Inspired Workflows
+# Itachi Mode
 
-Twelve installable agent skills inspired by Mitchell Hashimoto’s engineering workflow. Use the `software-factory` skill to deliver work in reviewable steps. Trace an unfamiliar code path, reproduce a bug, plan a feature, or review a patch before it lands.
+A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Use the `software-factory` skill to deliver work in reviewable steps, with 12 installable skills for tasks like tracing code, reproducing bugs, planning features, and reviewing patches.
 
 [Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Read the main skill](skills/software-factory/SKILL.md) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
 
