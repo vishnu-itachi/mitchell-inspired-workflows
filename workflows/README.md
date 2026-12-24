@@ -31,7 +31,7 @@ Open **the project you want to work on**. Send each block as a separate message.
 | GitHub Copilot CLI | Check `/skills get finder`, then paste the full block. |
 | Codex | Start with `$finder` and paste the task. |
 | Claude Code | Start with `/finder` and paste the task. |
-| Amp | Run `skill: invoke`, select `finder`, then paste the task. |
+| Amp | Check `amp skills list` for `finder`, then paste the full block. |
 | OpenCode | Ask it to load the `finder` skill, then paste the task. |
 
 If a name collides with another tool, specify the installed file, for example `.agents/skills/finder/SKILL.md`. The named roles here are instructions. They do not automatically start separate models or give an agent access to other machines.
@@ -64,7 +64,8 @@ cases and a local experiment I could run to verify your explanation.
 **Try this inside Software Factory itself** if you do not have an app handy.
 
 ```text
-Use finder to trace the README’s Copilot example to the actual skill.
+Read skills/finder/SKILL.md in this clone and follow its instructions.
+Trace the README’s Copilot example to the actual skill.
 Show where its name, discovery description and plan-only behavior
 are defined. Which file would I edit to change the review workflow?
 ```
@@ -115,8 +116,8 @@ A plausible plan follows. Use the IDs your agent actually returns.
 
 ```text
 Implement only T1 from the approved plan. Use local fixtures. Include
-80 matches across four pages, another account's order, a comma, a double quote and a
-newline in fields. Parse output with the project's CSV reader and
+80 matches across four pages, another account's order, a comma,
+a double quote and a newline in fields. Parse output with the project's CSV reader and
 compare values, row count and order. Show the command and outcome.
 Leave changes unstaged. Stop if this requires changing access policy.
 ```
@@ -186,9 +187,13 @@ If the documented contract and implementation differ, keep the local compatibili
 
 ## Measure performance
 
+Use this on a later optimization branch where the original export already exists. For a brand-new feature, record the first correct implementation as a baseline for future comparisons.
+
 ```text
 Use benchmark-change to evaluate the claim that this branch halves
-export time. Compare the merge base and candidate on the same machine,
+export time. Confirm both revisions support the same export. If either
+lacks it or the outputs differ, stop and explain the gap. Otherwise,
+compare the merge base and candidate on the same machine,
 with identical build flags and a fixed synthetic 100,000-row dataset.
 First verify equivalent parsed output. Alternate run order and report
 raw times, medians, variability and peak memory if available. Record

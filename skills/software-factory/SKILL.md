@@ -17,7 +17,7 @@ Use stable IDs. Give each task one coherent result including its tests. Record d
 
 Start ready tasks in dependency order. Delegate only when the user and harness allow it. Otherwise execute sequentially. For parallel work, isolate changes in distinct worktrees and check for shared generated files, ports, caches and databases. Serialize tasks with conflicting ownership. Give each worker the base revision, scope, exclusions, check command and expected handoff. Preserve user edits and leave changes unstaged unless instructed otherwise.
 
-Have each worker report changed paths, observed results, failures and assumptions. Inspect the actual diffs. Run integration checks on the combined result. When a check fails, compare with the base under the same conditions and flag dependent tasks. Keep unrelated work moving.
+Have each worker report changed paths, observed results, failures and assumptions. Inspect the actual diffs. A base revision alone omits uncommitted work. Before starting a dependent task, make its prerequisites available in that worktree, including new files. For separate worktrees, collect scoped patches or authorized commits into an isolated integration tree. Resolve overlaps before testing and verify that every expected file is present. Run integration checks on that combined result. If you cannot assemble it, report integration as unverified. When a check fails, compare with the base under the same conditions and flag dependent tasks. Keep unrelated work moving.
 
 ## Close the loop
 

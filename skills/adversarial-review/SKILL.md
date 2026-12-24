@@ -5,7 +5,7 @@ description: "Perform a read-only critical review of a PR or diff for concrete r
 
 # Review a change against its requirements
 
-Determine the review base, head and intended contract. If the base is ambiguous, state the comparison used. Inspect changed lines with their callers and tests before relying on the author’s summary. Keep review findings separate from implementation work.
+Determine the review base, head and intended contract. For a PR, compare its merge base to the proposed head and keep unrelated local work out of the verdict. For a local review, check `git status --short`, `git diff --cached` and `git diff`. Inspect relevant untracked files separately, including new tests. Distinguish what the staged snapshot ships from what the working tree does. Respect narrower scopes such as staged-only review. If a required revision or file is unavailable, identify the gap and label the assessment partial. Inspect changed lines with their callers and tests before relying on the author’s summary. Keep review findings separate from implementation work.
 
 Map each acceptance condition to a code path and evidence. Trace one ordinary case, one boundary and one realistic failure or retry. Check ordering, cleanup, backwards compatibility and missing state transitions where applicable. For performance claims compare workload, environment, baseline and variance. Use isolated checks when available.
 

@@ -12,22 +12,24 @@ Run from the project where you want to use the skills. You need Git and Node.js 
 npx skills add vishnu-itachi/software-factory --list
 ```
 
-Choose skills and agent harnesses interactively.
+**Check for existing skills before installing.** The installer can replace an entire folder with the same name, including custom files. Some agent sessions skip confirmation even without `-y`. Compare the preview with your installed folders and back up custom skills or skip conflicting names before proceeding. Project installs share `.agents/skills/` across Codex, Copilot, Amp and OpenCode. Claude Code can link from `.claude/skills/`. Review `skills-lock.json` and the installed directories before committing them.
+
+For interactive selection, run this in your terminal.
 
 ```sh
 npx skills add vishnu-itachi/software-factory
 ```
 
-For a minimal setup, install just the main skill for Codex. Every skill works independently.
+For the [four-message walkthrough](#try-a-workflow), install these three skills. Replace `codex` with your harness ID from the table below. For planning alone, keep just `software-factory`.
 
 ```sh
-npx skills add vishnu-itachi/software-factory --skill software-factory -a codex -y
+npx skills add vishnu-itachi/software-factory --skill software-factory adversarial-review factory-handoff -a codex
 ```
 
 To install the entire collection for all five harnesses in the current project, run the following command. Keep the quotes around the wildcard so the shell passes it through.
 
 ```sh
-npx skills add vishnu-itachi/software-factory --skill '*' -a codex claude-code amp opencode github-copilot -y
+npx skills add vishnu-itachi/software-factory --skill '*' -a codex claude-code amp opencode github-copilot
 ```
 
 For a personal installation across projects, add `-g` to your chosen install command. Check installed skills with `npx skills list` or `npx skills list -g`. Start a fresh agent session in the project after installing.
@@ -39,17 +41,17 @@ For a personal installation across projects, add `-g` to your chosen install com
 | [GitHub Copilot](#github-copilot) | `npx skills add vishnu-itachi/software-factory -a github-copilot` | `Use the software-factory skill to plan CSV export. Stop before editing.` |
 | [Codex](https://developers.openai.com/codex/skills/) | `npx skills add vishnu-itachi/software-factory -a codex` | `$software-factory Plan CSV export. Stop before editing.` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `npx skills add vishnu-itachi/software-factory -a claude-code` | `/software-factory Plan CSV export. Stop before editing.` |
-| [Amp](https://ampcode.com/news/user-invokable-skills) | `npx skills add vishnu-itachi/software-factory -a amp` | Open the command palette, run `skill: invoke`, select `software-factory` and send your request. |
+| [Amp](https://ampcode.com/docs/customize/skills) | `npx skills add vishnu-itachi/software-factory -a amp` | Run `amp skills list` to check discovery. Ask Amp to use the software-factory skill to plan CSV export without editing. |
 | [OpenCode](https://opencode.ai/docs/skills/) | `npx skills add vishnu-itachi/software-factory -a opencode` | `Load the software-factory skill and plan CSV export. Stop before editing.` |
 
 If a built-in command or plugin has the same name, ask the agent to read the installed skill by path. For example, use `.agents/skills/simplify/SKILL.md` or `.claude/skills/simplify/SKILL.md`. Installing skills adds instructions. Your harness controls available models, delegation, worktrees and permissions.
 
 ### GitHub Copilot
 
-From the root of your target repository, install all 12 skills for Copilot CLI and VS Code.
+From the root of your target repository, check for same-name folders in `.agents/skills/` before installing all 12 skills for Copilot CLI and VS Code.
 
 ```sh
-npx skills add vishnu-itachi/software-factory --skill '*' -a github-copilot -y
+npx skills add vishnu-itachi/software-factory --skill '*' -a github-copilot
 ```
 
 The installer writes to `.agents/skills/`. If you already installed the collection there for another harness, Copilot can use the same files.
@@ -63,15 +65,21 @@ Include empty results and quoted fields. Stop before editing.
 
 **[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)** — Open the project folder in VS Code. In Copilot Chat, type `/software-factory`, select the skill and add your task. For a focused review, try `/adversarial-review Check this diff for regressions. Report findings only.`
 
+If the skill is missing, run `npx skills list -a github-copilot` from the project root and check that VS Code opened that same folder. The installer listing confirms files on disk. Verify discovery in Chat or Copilot CLI separately.
+
 ### Manual installation
 
 From your project root, copy a skill directory into the discovery path for your harness. This example installs the main skill for Codex, GitHub Copilot, Amp or OpenCode. For Claude Code set `dest=.claude/skills` instead. Skip the copy if the destination already exists.
 
 ```sh
-git clone https://github.com/vishnu-itachi/software-factory.git ../software-factory-skills
 dest=.agents/skills
-mkdir -p "$dest"
-test -e "$dest/software-factory" || cp -R ../software-factory-skills/skills/software-factory "$dest/"
+if [ -e "$dest/software-factory" ] || [ -L "$dest/software-factory" ]; then
+  echo "Skill already exists. Skipping installation."
+else
+  git clone https://github.com/vishnu-itachi/software-factory.git ../software-factory-skills &&
+    mkdir -p "$dest" &&
+    cp -R ../software-factory-skills/skills/software-factory "$dest/"
+fi
 ```
 
 For another harness, see the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) or paste the body of a linked skill directly into the conversation.
@@ -102,7 +110,7 @@ In a project that already lists orders, send these messages one at a time. The e
 3. `$adversarial-review Review the current diff. Check commas, quotes, embedded newlines and whether filters still apply. Report findings only.`
 4. `$factory-handoff Summarize the current diff, unverified cases and the next task for a fresh session.`
 
-For a smaller task, start directly with `$reproduce-bug Investigate duplicate rows after a retry. Give me a minimal reproduction before changing production code.`
+If you also installed `reproduce-bug`, try `$reproduce-bug Investigate duplicate rows after a retry. Give me a minimal reproduction before changing production code.`
 
 ## Sources and scope
 

@@ -5,7 +5,7 @@ description: "Compare baseline and candidate performance under matched condition
 
 # Verify a performance claim with evidence
 
-Define the workload, primary metric, units and meaningful threshold before measuring. Identify the baseline and candidate revisions. Verify equivalent outputs on the same input first. If the result changes, explain that difference before interpreting speed.
+Define the workload, primary metric, units and meaningful threshold before measuring. Identify the baseline and candidate revisions. Verify equivalent outputs on the same input first. If either revision lacks the workload or results differ beyond the agreed tolerance, document the mismatch and withhold a speedup verdict. For a new capability, record a standalone baseline.
 
 Use matching toolchains, build settings and hardware. Isolate heavy background work. Choose warm or cold caches according to the claim. Warm up consistently and alternate baseline and candidate order across repeated runs. Keep measurement and setup time separate unless the claim concerns startup. Respect resource limits.
 
