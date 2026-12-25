@@ -29,6 +29,8 @@ jobs:
         with:
           node-version: '22.20.0'
           package-manager-cache: false
+      - name: Test Copilot and Codex startup hook adapters
+        run: node --test hooks/session-start.test.cjs
       - name: Install all skills from this checkout in an empty project
         run: |
           cd "$(mktemp -d)"

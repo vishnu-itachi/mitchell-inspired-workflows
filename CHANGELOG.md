@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.7.0...v0.8.0) — 2026-12-25
+
+### Added
+
+- An optional **Itachi Mode plugin** for Copilot CLI and Codex CLI. Its session-start hook tells the agent to load the workflow for engineering requests and answer general questions directly. The plugin includes the same 12 portable skills as the skills-only install.
+- Host-specific startup adapters and offline tests for plugin wiring, hook output and the opt-out. Copilot routes through its skill tool. Codex receives the installed skill path and requires the user to trust the hook.
+- A shared opt-out. Set `ITACHI_MODE_AUTOSTART=0` before starting the harness to suppress startup routing while keeping manual skill invocation available. [Installation and trust instructions](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.8.0/README.md#start-itachi-mode-automatically-as-a-plugin)
+
+### Verified
+
+Signed-in Copilot CLI 1.0.129 and Codex CLI 0.180.0 received a plan-only CSV export request that did not name the skill. With routing enabled, Copilot loaded Itachi Mode through the skill tool and Codex read its installed instructions. The opt-out runs showed no corresponding skill load or read. These were disposable planning sessions.
+
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.7.0...v0.8.0)
+
 ## [0.7.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.6.0...v0.7.0) — 2026-12-25
 
 ### Added

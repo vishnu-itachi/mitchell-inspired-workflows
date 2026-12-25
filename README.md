@@ -76,6 +76,32 @@ Install the skills in your project, then copy the relevant rules from [AGENTS.md
 
 Try a normal request such as “Trace how this route reaches the order filter” or “Resume from the checkpoint and verify the last result.” Prefer routing for tasks where the workflow matters. For approval-sensitive work, use read-only permissions when Git writes must be impossible.
 
+### Start Itachi Mode automatically as a plugin
+
+The optional plugin bundles the same portable skills and adds a session-start hook. It asks the agent to load Itachi Mode for engineering tasks and answer general questions directly. The hook only emits instructions. Use a plugin install for startup routing or a skills-only install for manual invocation and project-level routing. If you already installed the skills separately, remove duplicate copies from the same scope to keep discovery unambiguous.
+
+The hook needs Node.js on the harness’s PATH. For local development, replace the GitHub marketplace source below with the absolute path to your checkout.
+
+**GitHub Copilot CLI**
+
+```sh
+copilot plugin marketplace add vishnu-itachi/mitchell-inspired-workflows
+copilot plugin install itachi-mode@itachi-workflows
+```
+
+Start a new session and give it a normal engineering request. The bundled Copilot hook uses Copilot CLI’s session-start API. Check your Copilot surface and policy for plugin hook support if you use a different client. [Copilot plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating) · [Hook reference](https://docs.github.com/en/copilot/reference/hooks-reference)
+
+**Codex CLI**
+
+```sh
+codex plugin marketplace add vishnu-itachi/mitchell-inspired-workflows
+codex plugin add itachi-mode@itachi-workflows
+```
+
+Open `/hooks`, review and trust the Itachi Mode session-start hook, then start a new session. Codex skips an untrusted hook. [Codex hook trust](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
+
+Set `ITACHI_MODE_AUTOSTART=0` in the environment that launches the harness and restart it to suppress routing while keeping the plugin skills available. You can also invoke the installed skill directly.
+
 ### Codex CLI description setting
 
 Starting with Codex CLI 0.176.0, the default initial skill list omits descriptions. To include them, add this key to the existing `[features]` section of `~/.codex/config.toml` and restart Codex.

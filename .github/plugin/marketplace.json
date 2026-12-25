@@ -1,0 +1,13 @@
+{
+  "name": "itachi-workflows",
+  "owner": {
+    "name": "vishnu-itachi"
+  },
+  "plugins": [
+    {
+      "name": "itachi-mode",
+      "source": "./",
+      "version": "0.8.0"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "itachi-workflows",
+  "plugins": [
+    {
+      "name": "itachi-mode",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}
