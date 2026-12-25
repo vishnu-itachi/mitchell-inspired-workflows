@@ -2,7 +2,7 @@
 
 A portable agent workflow inspired by Mitchell Hashimoto’s approach to building and reviewing software. Use the [Itachi Mode skill](skills/itachi-mode/SKILL.md) to deliver work in reviewable steps.
 
-[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Direct skill commands](#pick-a-skill) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
+[Start with the scenario guide](workflows/README.md) · [Browse the 49 prompt notes and templates](PROMPTS.md) · [Direct skill commands](#pick-a-skill) · [Review checkpoints](#review-checkpoints-and-diffs) · [Try a workflow](#try-a-workflow) · [Behavioral evaluations](evals/README.md) · [Changelog](CHANGELOG.md)
 
 ## Invoke Itachi Mode
 
@@ -12,18 +12,18 @@ Install the workflow from your project root. Add `-a claude-code` or `-a github-
 npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode
 ```
 
-Use Itachi Mode when one task spans several stages, such as implementing a feature, diagnosing a failed check, and reviewing the finished patch. It can consult the relevant specialist as the work progresses. Install the full collection below to make every specialist available.
+Use Itachi Mode when one task spans several stages, such as implementing a feature, diagnosing a failed check, and reviewing the finished patch. It can consult the relevant specialist as the work progresses and pause at [review checkpoints](#review-checkpoints-and-diffs). Install the full collection below to make every specialist available.
 
 **Codex**
 
 ```text
-$itachi-mode Add CSV export for paid orders. Run the acceptance checks and review the final diff.
+$itachi-mode Add CSV export for paid orders. I’m unfamiliar with this part of the codebase.
 ```
 
 **VS Code Copilot Chat** (also works in Claude Code)
 
 ```text
-/itachi-mode Add CSV export for paid orders. Run the acceptance checks and review the final diff.
+/itachi-mode Add CSV export for paid orders. I’m unfamiliar with this part of the codebase.
 ```
 
 For a focused job, [invoke the specialist directly](#pick-a-skill). In Copilot CLI, Amp, or OpenCode, ask “Use the itachi-mode skill” followed by your task. Start a fresh session after installation if the skill picker does not show it.
@@ -169,12 +169,26 @@ Use the reproduce-bug skill to reproduce the export dropping the first row on pa
 Find a passing control. Stop before fixing.
 ```
 
+## Review checkpoints and diffs
+
+For work that spans several reviewable slices, Itachi Mode shows the plan before editing and waits for you to approve it. When the affected code path is unclear or you’re unfamiliar with it, the workflow consults `finder` first to trace the entry point, the code that owns the behavior, and the nearest test.
+
+| When | What to review |
+| --- | --- |
+| **Before editing** | Review the plan, scope decisions, and acceptance checks. For a CSV export, decide whether it includes the current page or every matching row. |
+| **After each verified slice** | Review that slice’s diff before the next slice starts. Expect file and symbol pointers, a short excerpt for a key change, one input traced through the new behavior, the exact test command and result, and any gaps. Include new files in the review. |
+| **Before opening a PR** | Review the integrated diff against the target branch. Check interactions between slices and revisit any unverified cases. |
+
+Approving the plan starts the first ready slice. At its checkpoint, review the diff and say which slice to start next. Approval to continue is separate from permission to stage, commit, push, or deploy.
+
+For a single focused change, the workflow can go straight to final review. If you want a larger task completed in one turn, say “Take this through implementation and review end to end.” Itachi Mode verifies the slices as it goes and presents their evidence together at the final review.
+
 ## Try a workflow
 
 In a project that already lists orders, send these messages one at a time. These examples use Codex syntax. In VS Code Copilot Chat, use the corresponding slash command in the table.
 
 1. `$itachi-mode Plan CSV export for the filtered orders list. Preserve current permissions. Include quoting and empty results. Stop after the plan.`
-2. `Implement the first task from that plan. Run its checks and leave the changes unstaged.`
+2. `The plan looks good. Start the first task.` Review the resulting slice at its checkpoint.
 3. `$adversarial-review Review the current diff. Check commas, quotes, embedded newlines and whether filters still apply. Report findings only.`
 4. `$factory-handoff Summarize the current diff, unverified cases and the next task for a fresh session.`
 

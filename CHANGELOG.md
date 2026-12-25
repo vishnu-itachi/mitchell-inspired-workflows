@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.6.0...v0.7.0) — 2026-12-25
+
+### Added
+
+- Review checkpoints for multi-slice work. Itachi Mode presents the plan before editing, then verifies and presents each approved slice before starting the next. Each checkpoint includes a focused diff, an example of the changed behavior, rerunnable checks, and a decision for the reviewer.
+- Early `finder` routing when the affected code path is unclear or unfamiliar to the user. The workflow traces the entry point, the code that owns the behavior, and the closest test before planning edits.
+- README guidance for deciding when to review a plan, inspect a slice’s diff, or review the final branch. Explicit end-to-end requests continue through their in-scope slices and report the evidence together. [Review checkpoints and diffs](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.7.0/README.md#review-checkpoints-and-diffs)
+
+### Verified behavior
+
+In disposable Python CSV-export tasks, the revised workflow waited for plan approval and stopped after the first verified slice. It consulted `finder` before editing an unfamiliar path, and the explicit end-to-end trial completed both slices, reviewed the integrated patch, and passed all four fixture tests. These were focused Codex trials.
+
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.6.0...v0.7.0)
+
 ## [0.6.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.5.0...v0.6.0) — 2026-12-24
 
 Itachi Mode takes a feature from implementation through verification and review. The [invocation guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.6.0/README.md#invoke-itachi-mode) shows how to start the workflow or call a specialist directly.
