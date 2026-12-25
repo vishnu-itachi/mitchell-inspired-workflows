@@ -9,9 +9,24 @@ Start from the requested outcome, project instructions and current worktree. Cap
 
 ## Turn scope into reviewable tasks
 
-Trace a representative input through the affected code. Define the observable result, a failure case and what must remain unchanged. Identify decisions that materially change the design. Resolve them from local evidence or ask one focused question if necessary.
+If the user is unfamiliar with the affected area or the path is unclear, consult `finder` before planning edits. Trace one representative input from its entry point to the behavior owner and the nearest test. Use the harness's skill loader or the installed `SKILL.md`. If the skill is unavailable, trace the path directly.
+
+Define the observable result, a failure case and what must remain unchanged. Identify decisions that materially change the design. Resolve them from local evidence or ask one focused question if necessary.
 
 Use stable IDs. Give each task one coherent result including its tests. Record dependencies, owned paths, acceptance evidence and status. Keep short plans in the conversation. For work that spans sessions, use the project’s progress file or agree on a location. A useful split for CSV export is T1 for encoding and quoting, T2 for the download endpoint using T1, and T3 for the UI using T2. Avoid splitting tests away from the behavior they protect.
+
+## Set review checkpoints
+
+For a feature with multiple reviewable slices, show the plan and wait before editing. An approval to start the plan opens its first ready slice. Finish that slice and stop at its review checkpoint before starting another. A request to proceed end to end authorizes work through all in-scope slices. Record the same evidence at each slice and present it together at the final review. A single focused change can go straight to its final review.
+
+At a checkpoint, inspect the scoped diff, including relevant new files, and report:
+
+- **Behavior** — Give one example input and how it now flows through the changed code.
+- **Review entry point** — Point to the affected files and symbols. Show a short diff excerpt when the changed lines explain a key decision.
+- **Verification** — Give the exact command, observed result and any unverified case.
+- **Decision** — Name the question for the reviewer and the next slice. When using checkpoints, wait here for direction.
+
+If the diff has grown beyond the slice's stated behavior, surface the extra scope before starting another slice. When the user asks for review only, inspect and report without editing.
 
 ## Execute and collect evidence
 
