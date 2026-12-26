@@ -91,6 +91,15 @@ copilot plugin install itachi-mode@itachi-workflows
 
 Start a new session and give it a normal engineering request. The bundled Copilot hook uses Copilot CLI’s session-start API. Check your Copilot surface and policy for plugin hook support if you use a different client. [Copilot plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating) · [Hook reference](https://docs.github.com/en/copilot/reference/hooks-reference)
 
+**VS Code Copilot Chat**
+
+1. Select **Copilot** as the chat session target. Open **Chat: Open Customizations → Plugins**.
+2. If **Itachi Mode** is already listed from a Copilot CLI installation, confirm it is enabled. Otherwise open **Browse → Add Marketplace**, enter `vishnu-itachi/mitchell-inspired-workflows`, and install **Itachi Mode**. [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
+3. Start a new chat. Use `/hooks` to check the plugin's session-start hook. If it shows **Won’t run**, check the explanation. Node.js must be available where the agent runs, including in a remote workspace or container. [VS Code hook setup](https://code.visualstudio.com/docs/agent-customization/hooks)
+4. Try “Plan CSV export for paid orders. Stop before editing.” The startup hook supplies the routing instruction.
+
+Can’t enable the plugin or its hooks? Install the skills and use the [project instructions above](#use-skills-without-naming-them) to route tasks from `AGENTS.md`.
+
 **Codex CLI**
 
 ```sh

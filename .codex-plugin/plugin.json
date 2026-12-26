@@ -1,6 +1,6 @@
 {
   "name": "itachi-mode",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Portable engineering skills with automatic Itachi Mode routing.",
   "skills": "./skills/",
   "hooks": "./hooks/codex.json",

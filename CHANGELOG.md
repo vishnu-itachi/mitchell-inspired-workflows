@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.1](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.8.0...v0.8.1) — 2026-12-26
+
+### Documentation
+
+- Added VS Code Copilot Chat setup for the Itachi Mode plugin. Select the Copilot session target, enable the plugin, and check the session-start hook with `/hooks`. [VS Code setup](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.8.1/README.md#start-itachi-mode-automatically-as-a-plugin)
+- Documented how to keep Poteto Mode automatic and invoke `/itachi-mode` manually. The guide explains why both startup routes can overlap and how to opt out of either one. [Use both modes](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.8.1/README.md#use-poteto-mode-and-itachi-mode-together-in-vs-code)
+- Added uninstall steps for VS Code, Copilot CLI, Codex CLI, and skills-only installs, including how to keep the `pstack` plugin and Poteto Mode. [Uninstall guide](https://github.com/vishnu-itachi/mitchell-inspired-workflows/blob/v0.8.1/README.md#uninstall-itachi-mode)
+
+[Full comparison](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.8.0...v0.8.1)
+
 ## [0.8.0](https://github.com/vishnu-itachi/mitchell-inspired-workflows/compare/v0.7.0...v0.8.0) — 2026-12-25
 
 ### Added
