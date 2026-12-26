@@ -58,7 +58,7 @@ To install the entire collection for all five harnesses in the current project, 
 npx skills add vishnu-itachi/mitchell-inspired-workflows --skill '*' -a codex claude-code amp opencode github-copilot
 ```
 
-For a personal installation across projects, add `-g` to your chosen install command. Check installed skills with `npx skills list` or `npx skills list -g`. Start a fresh agent session in the project after installing.
+For a personal installation across projects, add `-g` to your chosen install command. Check installed skills with `npx skills list` or `npx skills list -g`. Start a fresh agent session in the project after installing. For removal, see [Uninstall Itachi Mode](#uninstall-itachi-mode).
 
 ## Use skills without naming them
 
@@ -198,6 +198,21 @@ Run this from your project root in a POSIX shell. It installs the main skill for
 ```
 
 For another harness, see the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) or paste the body of a linked skill directly into the conversation.
+
+## Uninstall Itachi Mode
+
+Use the steps that match your installation. If you installed both the plugin and standalone skills, remove each separately.
+
+| Installation | How to uninstall |
+| --- | --- |
+| **VS Code Copilot Chat plugin** | Select **Copilot** as the session target. Open **Chat: Open Customizations → Plugins → Itachi Mode → Uninstall**. If you installed the plugin through Copilot CLI, you can also use the CLI command below. [VS Code plugin docs](https://code.visualstudio.com/docs/agent-customization/agent-plugins#uninstall-plugins) |
+| **Copilot CLI plugin** | Run `copilot plugin uninstall itachi-mode@itachi-workflows`. |
+| **Codex CLI plugin** | Run `codex plugin remove itachi-mode@itachi-workflows`. |
+| **Skills-only install with `npx skills`** | From the project root, run `npx skills remove itachi-mode`. Add `-g` for a global install. If you installed the full collection, run `npx skills remove` in the same scope and select any companion skills you also want to remove. |
+
+**Keep Poteto Mode installed.** Select **Itachi Mode** in VS Code or use the exact `itachi-mode@itachi-workflows` plugin ID above. Leave the `pstack` plugin and `pstack-claude` marketplace enabled. If you also use standalone skills, verify which copy you installed before removing any companion skill with a shared name.
+
+If you added Itachi Mode routing to `AGENTS.md` or another project instruction file, remove the Itachi-specific guidance there. Start a fresh chat to reload your remaining plugins, skills, and instructions.
 
 ## Pick a skill
 
