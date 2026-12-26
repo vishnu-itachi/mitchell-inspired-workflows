@@ -102,6 +102,36 @@ Open `/hooks`, review and trust the Itachi Mode session-start hook, then start a
 
 Set `ITACHI_MODE_AUTOSTART=0` in the environment that launches the harness and restart it to suppress routing while keeping the plugin skills available. You can also invoke the installed skill directly.
 
+### Use Poteto Mode and Itachi Mode together in VS Code
+
+Copilot combines the context from enabled session-start hooks. On a task that matches both workflows, the two hooks can each ask the agent to load their mode. Choose one for automatic startup. [Copilot hook behavior](https://docs.github.com/en/copilot/reference/hooks-reference#sessionstart--sessionstart)
+
+**Keep Poteto Mode automatic and invoke Itachi Mode on demand.**
+
+1. In VS Code, select **Copilot** as the chat session target. Open **Chat: Open Customizations → Plugins** and confirm that `pstack` is enabled. Leave its startup routing on. [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins#plugins-installed-by-github-copilot-cli)
+2. Install Itachi Mode as a skill in your project. This command adds the skill without a plugin hook. If you already have the Itachi Mode plugin installed, use its opt-out below and keep its bundled skills instead of installing a duplicate.
+
+   ```sh
+   npx skills add vishnu-itachi/mitchell-inspired-workflows --skill itachi-mode -a github-copilot
+   ```
+
+3. Start a new chat and invoke Itachi Mode when you want its review checkpoints.
+
+   ```text
+   /itachi-mode Plan CSV export for paid orders. Stop before editing.
+   ```
+
+   For specialist handoffs during the task, install the [full skill collection](#install-with-npx-skills). If your project's `AGENTS.md` already routes work to Itachi Mode, remove those routing rules if you want manual invocation only.
+
+**Disable either startup route and keep its skills available.**
+
+| Startup route | How to turn it off |
+| --- | --- |
+| **Itachi Mode** | Set `ITACHI_MODE_AUTOSTART=0` in the environment that launches the agent. |
+| **Poteto Mode** | Set `PSTACK_SESSION_HOOK=off` in that environment, or run `setup-pstack` in Copilot and choose **Off** for the session hook. This suppresses the Poteto Mode routing instruction. [pstack setup](https://github.com/michael-denyer/pstack-claude/blob/main/plugins/pstack/skills/setup-pstack/copilot.md) · [pstack startup hook](https://github.com/michael-denyer/pstack-claude/blob/main/plugins/pstack/hooks/session-start.sh) |
+
+After changing an environment variable, restart the agent host so it inherits the new value, then open a fresh chat. In a remote workspace or container, set it in the environment where the agent runs. To restore startup routing, unset the variable and turn the pstack session hook back on if you changed it in setup.
+
 ### Codex CLI description setting
 
 Starting with Codex CLI 0.176.0, the default initial skill list omits descriptions. To include them, add this key to the existing `[features]` section of `~/.codex/config.toml` and restart Codex.
